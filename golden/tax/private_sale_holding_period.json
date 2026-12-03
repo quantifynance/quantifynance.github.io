@@ -1,0 +1,161 @@
+{
+ "name": "private_sale_holding_period",
+ "description": "gold bought 2022-06-01 sold on 2023-06-01 (day 365, taxable) vs crypto sold 2023-06-02 (day 366, tax-free)",
+ "input": {
+  "assets": [
+   {
+    "name": "gold",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   },
+   {
+    "name": "btc",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2022-06-01",
+    "shares": 10,
+    "price": 1000.0,
+    "fee": 5.0
+   },
+   {
+    "op": "buy",
+    "asset": "btc",
+    "date": "2022-06-01",
+    "shares": 1,
+    "price": 20000.0,
+    "fee": 5.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2023-06-01",
+    "shares": 10,
+    "price": 1500.0,
+    "fee": 5.0
+   },
+   {
+    "op": "sell",
+    "asset": "btc",
+    "date": "2023-06-02",
+    "shares": 1,
+    "price": 30000.0,
+    "fee": 5.0
+   },
+   {
+    "op": "finish",
+    "date": "2023-12-29"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2211.069
+  ],
+  "sale_events": [
+   {
+    "date": "2023-06-01",
+    "year": 2023,
+    "asset": "gold",
+    "shares": 10,
+    "price": 1500.0,
+    "realized_gain": 4990.0,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2023-06-02",
+    "year": 2023,
+    "asset": "btc",
+    "shares": 1,
+    "price": 30000.0,
+    "realized_gain": 9990.0,
+    "tax_free_gain": 9990.0,
+    "tax": 0.0
+   }
+  ],
+  "vorab_events": [],
+  "settlements": [
+   {
+    "date": "2023-12-29",
+    "year": 2023,
+    "kind": "private_sale",
+    "tax": 2211.069
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2022,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2023,
+    "trade_count": 2,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 4990.0,
+    "private_sale_tax": 2211.069
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "gold": [],
+    "btc": []
+   }
+  }
+ }
+}

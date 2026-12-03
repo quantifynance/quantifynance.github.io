@@ -1,0 +1,48 @@
+{
+ "name": "normalise_cap_order",
+ "description": "the capped asset comes first in the result",
+ "input": {
+  "kind": "normalise",
+  "raw": [
+   [
+    "a",
+    0.1
+   ],
+   [
+    "b",
+    0.8
+   ],
+   [
+    "c",
+    0.3
+   ]
+  ],
+  "caps": [
+   [
+    "b",
+    0.4
+   ],
+   [
+    "c",
+    0.9
+   ]
+  ],
+  "total": 1.0
+ },
+ "expected": {
+  "weights": [
+   [
+    "b",
+    0.4
+   ],
+   [
+    "a",
+    0.15
+   ],
+   [
+    "c",
+    0.4499999999999999
+   ]
+  ]
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "name": "church_tax_9",
+ "description": "church tax 9%: ESt = e / (4 + k) per \u00a7 32d Abs. 1 EStG, Soli and church tax on that ESt; Vorab at year end, then a sale gain",
+ "input": {
+  "assets": [
+   {
+    "name": "world",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.09,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "mark",
+    "date": "2023-01-02",
+    "prices": {
+     "world": 100.0
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2023-01-02",
+    "shares": 100,
+    "price": 100.0,
+    "fee": 0.0
+   },
+   {
+    "op": "mark",
+    "date": "2023-12-29",
+    "prices": {
+     "world": 110.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2024-01-02",
+    "prices": {
+     "world": 110.0
+    }
+   },
+   {
+    "op": "sell",
+    "asset": "world",
+    "date": "2024-06-03",
+    "shares": 60,
+    "price": 150.0,
+    "fee": 0.0
+   },
+   {
+    "op": "finish",
+    "date": "2024-12-30"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   321.9381662591687,
+   0.0
+  ],
+  "sale_events": [
+   {
+    "date": "2024-06-03",
+    "year": 2024,
+    "asset": "world",
+    "shares": 60,
+    "price": 150.0,
+    "realized_gain": 2892.9,
+    "tax_free_gain": 0.0,
+    "tax": 321.9381662591687
+   }
+  ],
+  "vorab_events": [
+   {
+    "date": "2024-01-02",
+    "year": 2023,
+    "asset": "world",
+    "basiszins": 0.0255,
+    "per_unit": 1.7849999999999997,
+    "vorabpauschale_gross": 178.49999999999997,
+    "tax": 0.0
+   }
+  ],
+  "settlements": [
+   {
+    "date": "2024-06-03",
+    "year": 2024,
+    "kind": "capital_gains",
+    "tax": 321.9381662591687
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2023,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2024,
+    "trade_count": 1,
+    "net_realized_gain": 2892.9,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 178.49999999999997,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 2149.98,
+    "allowance_used": 1000.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 321.9381662591687,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "world": [
+     {
+      "shares": 40,
+      "cost_ps": 100.0,
+      "vorab_ps": 1.7849999999999997,
+      "bought": "2023-01-02"
+     }
+    ]
+   }
+  }
+ }
+}

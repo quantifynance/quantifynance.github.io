@@ -1,0 +1,181 @@
+{
+ "name": "vorab_reduces_sale_gain",
+ "description": "Vorab of 2023 raises the lots' basis: the 2024 sale gain is proceeds - cost - Vorab already taxed",
+ "input": {
+  "assets": [
+   {
+    "name": "world",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 0.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "mark",
+    "date": "2023-01-02",
+    "prices": {
+     "world": 100.0
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2023-01-02",
+    "shares": 40,
+    "price": 100.0,
+    "fee": 1.0
+   },
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2023-07-03",
+    "shares": 20,
+    "price": 105.0,
+    "fee": 1.0
+   },
+   {
+    "op": "mark",
+    "date": "2023-12-29",
+    "prices": {
+     "world": 120.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2024-01-02",
+    "prices": {
+     "world": 121.0
+    }
+   },
+   {
+    "op": "sell",
+    "asset": "world",
+    "date": "2024-03-01",
+    "shares": 50,
+    "price": 125.0,
+    "fee": 2.0
+   },
+   {
+    "op": "finish",
+    "date": "2024-12-30"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   16.477781249999996,
+   206.07380937499994,
+   0.0
+  ],
+  "sale_events": [
+   {
+    "date": "2024-03-01",
+    "year": 2024,
+    "asset": "world",
+    "shares": 50,
+    "price": 125.0,
+    "realized_gain": 1116.1749999999997,
+    "tax_free_gain": 0.0,
+    "tax": 206.07380937499994
+   }
+  ],
+  "vorab_events": [
+   {
+    "date": "2024-01-02",
+    "year": 2023,
+    "asset": "world",
+    "basiszins": 0.0255,
+    "per_unit": 1.7849999999999997,
+    "vorabpauschale_gross": 89.24999999999999,
+    "tax": 16.477781249999996
+   }
+  ],
+  "settlements": [
+   {
+    "date": "2024-01-02",
+    "year": 2024,
+    "kind": "vorab",
+    "tax": 16.477781249999996
+   },
+   {
+    "date": "2024-03-01",
+    "year": 2024,
+    "kind": "capital_gains",
+    "tax": 206.07380937499994
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2023,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2024,
+    "trade_count": 1,
+    "net_realized_gain": 1116.1749999999997,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 89.24999999999999,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 843.7974999999998,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 222.55159062499993,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "world": [
+     {
+      "shares": 10,
+      "cost_ps": 105.05,
+      "vorab_ps": 0.8924999999999998,
+      "bought": "2023-07-03"
+     }
+    ]
+   }
+  }
+ }
+}

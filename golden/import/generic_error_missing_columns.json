@@ -1,0 +1,11 @@
+{
+ "name": "generic_error_missing_columns",
+ "description": "No price column",
+ "input": {
+  "format": "generic",
+  "text": "date,kind,security,shares\n2022-01-03,buy,BTC,1\n"
+ },
+ "expected": {
+  "error": "missing columns"
+ }
+}

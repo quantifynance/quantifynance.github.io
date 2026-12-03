@@ -1,0 +1,34 @@
+{
+ "name": "cash_book",
+ "description": "A portfolio of only cash",
+ "input": {
+  "cash_book": {
+   "cash": 100000.0,
+   "as_of": "2024-12-31",
+   "basiszins": {
+    "2023": 0.0255,
+    "2024": 0.0229,
+    "2025": 0.0253
+   },
+   "allowance": 801.0
+  }
+ },
+ "expected": {
+  "as_of": "2024-12-31",
+  "cash": 100000.0,
+  "lots": [],
+  "positions": [],
+  "tax_check": [],
+  "prices_now": {},
+  "ledger": {
+   "year": 2024,
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "sale_events": [],
+   "vorab_events": [],
+   "settlements": [],
+   "year_summaries": []
+  }
+ }
+}

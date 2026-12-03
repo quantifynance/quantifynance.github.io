@@ -1,0 +1,44 @@
+{
+ "name": "normalise_cash",
+ "description": "total 0.7 (cash 30%), cap on b",
+ "input": {
+  "kind": "normalise",
+  "raw": [
+   [
+    "a",
+    0.3
+   ],
+   [
+    "b",
+    0.9
+   ],
+   [
+    "c",
+    0.4
+   ]
+  ],
+  "caps": [
+   [
+    "b",
+    0.3
+   ]
+  ],
+  "total": 0.7
+ },
+ "expected": {
+  "weights": [
+   [
+    "b",
+    0.3
+   ],
+   [
+    "a",
+    0.1714285714285714
+   ],
+   [
+    "c",
+    0.2285714285714286
+   ]
+  ]
+ }
+}

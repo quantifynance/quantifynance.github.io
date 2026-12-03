@@ -1,0 +1,39 @@
+{
+ "name": "normalise_plain",
+ "description": "no caps",
+ "input": {
+  "kind": "normalise",
+  "raw": [
+   [
+    "a",
+    0.2
+   ],
+   [
+    "b",
+    0.6
+   ],
+   [
+    "c",
+    0.2
+   ]
+  ],
+  "caps": [],
+  "total": 1.0
+ },
+ "expected": {
+  "weights": [
+   [
+    "a",
+    0.2
+   ],
+   [
+    "b",
+    0.6
+   ],
+   [
+    "c",
+    0.2
+   ]
+  ]
+ }
+}

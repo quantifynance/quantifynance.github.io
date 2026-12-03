@@ -1,0 +1,11 @@
+{
+ "name": "securities_error_missing_columns",
+ "description": "No yahoo column",
+ "input": {
+  "format": "securities",
+  "text": "security,name,asset_class,tax_type,proxy\nBTC,Bitcoin,CRYPTO,crypto,btc_eur\n"
+ },
+ "expected": {
+  "error": "missing columns"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "erc_negative_correlation",
+ "description": "stocks vs bonds negatively correlated",
+ "input": {
+  "strategy": "equal_risk_contribution",
+  "cov": [
+   [
+    0.04,
+    -0.008,
+    0.0
+   ],
+   [
+    -0.008,
+    0.01,
+    0.002
+   ],
+   [
+    0.0,
+    0.002,
+    0.0225
+   ]
+  ]
+ },
+ "expected": {
+  "weights": [
+   0.2581831402512586,
+   0.49198734079615647,
+   0.24982951895258493
+  ]
+ }
+}

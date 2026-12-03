@@ -1,0 +1,394 @@
+{
+ "name": "tr_fixture",
+ "description": "tests/portfolio/data/tr_export.csv with the test's quotes",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-01-02",
+    "kind": "cash",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 20000.0
+   },
+   {
+    "date": "2023-01-03",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 100.0,
+    "price": 70.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": -7001.0
+   },
+   {
+    "date": "2023-01-03",
+    "kind": "buy",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 300.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2023-06-01",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 50.0,
+    "price": 80.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": -4000.0
+   },
+   {
+    "date": "2023-07-03",
+    "kind": "buy",
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "shares": 0.1,
+    "price": 30000.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2023-09-01",
+    "kind": "dividend",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 0.0,
+    "gross": 100.0,
+    "fee": -0.0,
+    "tax": 26.38,
+    "cash": 73.62
+   },
+   {
+    "date": "2023-09-02",
+    "kind": "dividend",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 0.0,
+    "gross": -100.0,
+    "fee": -0.0,
+    "tax": -26.38,
+    "cash": -73.62
+   },
+   {
+    "date": "2023-09-02",
+    "kind": "dividend",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 0.0,
+    "gross": 40.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 40.0
+   },
+   {
+    "date": "2023-12-01",
+    "kind": "interest",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 50.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 50.0
+   },
+   {
+    "date": "2024-01-29",
+    "kind": "vorab",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 150.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2024-03-01",
+    "kind": "sell",
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "shares": 0.05,
+    "price": 50000.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": 2499.0
+   },
+   {
+    "date": "2024-05-02",
+    "kind": "sell",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 120.0,
+    "price": 90.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 150.0,
+    "cash": 10649.0
+   },
+   {
+    "date": "2024-11-18",
+    "kind": "split",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 90.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2024-12-02",
+    "kind": "cash",
+    "security": "",
+    "name": "Bakery",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": -12.5
+   }
+  ],
+  "assets": [
+   {
+    "name": "BTC",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   },
+   {
+    "name": "IE00B4L5Y983",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "US64110L1061",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": false,
+    "stock": true
+   }
+  ],
+  "prices": {
+   "IE00B4L5Y983": [
+    [
+     "2023-01-02",
+     70.0
+    ],
+    [
+     "2023-12-29",
+     85.0
+    ],
+    [
+     "2024-01-02",
+     85.0
+    ],
+    [
+     "2024-12-31",
+     95.0
+    ]
+   ]
+  },
+  "basiszins": {
+   "2023": 0.0256
+  },
+  "as_of": "2024-12-31",
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "as_of": "2024-12-31",
+  "cash": 16222.5,
+  "lots": [
+   {
+    "security": "BTC",
+    "bought": "2023-07-03",
+    "shares": 0.05,
+    "cost_ps": 30010.0,
+    "vorab_ps": 0.0,
+    "price": 50000.0,
+    "value": 2500.0,
+    "taxable_gain": 999.5,
+    "tax_free_from": "2024-07-04"
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "bought": "2023-06-01",
+    "shares": 30.0,
+    "cost_ps": 80.0,
+    "vorab_ps": 0.7317333333333333,
+    "price": 95.0,
+    "value": 2850.0,
+    "taxable_gain": 428.048,
+    "tax_free_from": null
+   },
+   {
+    "security": "US64110L1061",
+    "bought": "2023-01-03",
+    "shares": 100.0,
+    "cost_ps": 30.01,
+    "vorab_ps": 0.0,
+    "price": 30.0,
+    "value": 3000.0,
+    "taxable_gain": -1.0000000000001563,
+    "tax_free_from": null
+   }
+  ],
+  "positions": [
+   {
+    "security": "US64110L1061",
+    "shares": 100.0,
+    "price": 30.0,
+    "value": 3000.0,
+    "cost": 3001.0,
+    "taxable_gain": -1.0000000000001563,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.3592814371257485
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "shares": 30.0,
+    "price": 95.0,
+    "value": 2850.0,
+    "cost": 2400.0,
+    "taxable_gain": 428.048,
+    "tax_if_sold_now": 79.02836199999996,
+    "weight": 0.3413173652694611
+   },
+   {
+    "security": "BTC",
+    "shares": 0.05,
+    "price": 50000.0,
+    "value": 2500.0,
+    "cost": 1500.5,
+    "taxable_gain": 999.5,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.2994011976047904
+   }
+  ],
+  "tax_check": [
+   {
+    "year": 2023,
+    "broker": 0.0,
+    "ledger": 0.0,
+    "difference": 0.0
+   },
+   {
+    "year": 2024,
+    "broker": 150.0,
+    "ledger": 146.10863799999996,
+    "difference": -3.8913620000000435
+   }
+  ],
+  "prices_now": {
+   "IE00B4L5Y983": 95.0,
+   "US64110L1061": 30.0,
+   "BTC": 50000.0
+  },
+  "ledger": {
+   "year": 2024,
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "sale_events": [
+    {
+     "date": "2024-03-01",
+     "year": 2024,
+     "asset": "BTC",
+     "shares": 0.05,
+     "price": 50000.0,
+     "realized_gain": 998.5,
+     "tax_free_gain": 0.0,
+     "tax": 0.0
+    },
+    {
+     "date": "2024-05-02",
+     "year": 2024,
+     "asset": "IE00B4L5Y983",
+     "shares": 120.0,
+     "price": 90.0,
+     "realized_gain": 2057.925333333333,
+     "tax_free_gain": 0.0,
+     "tax": 146.10863799999996
+    }
+   ],
+   "vorab_events": [
+    {
+     "date": "2024-01-01",
+     "year": 2023,
+     "asset": "IE00B4L5Y983",
+     "basiszins": 0.0256,
+     "per_unit": 1.2544,
+     "vorabpauschale_gross": 162.02666666666667,
+     "tax": 0.0
+    }
+   ],
+   "settlements": [
+    {
+     "date": "2024-05-02",
+     "year": 2024,
+     "kind": "capital_gains",
+     "tax": 146.10863799999996
+    }
+   ],
+   "year_summaries": [
+    {
+     "year": 2023,
+     "trade_count": 0,
+     "net_realized_gain": 0.0,
+     "stock_gain": 0.0,
+     "dividends_taxable": 40.0,
+     "vorabpauschale": 0.0,
+     "interest": 50.0,
+     "loss_carryforward_start": 0.0,
+     "taxable_income": 90.0,
+     "allowance_used": 90.0,
+     "loss_carryforward_end": 0.0,
+     "tax": 0.0,
+     "private_sale_gain": 0.0,
+     "private_sale_tax": 0.0
+    }
+   ]
+  }
+ }
+}

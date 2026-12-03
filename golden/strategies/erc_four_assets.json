@@ -1,0 +1,41 @@
+{
+ "name": "erc_four_assets",
+ "description": "4 assets, strong negative and positive correlations",
+ "input": {
+  "strategy": "equal_risk_contribution",
+  "cov": [
+   [
+    0.09,
+    -0.03,
+    0.02,
+    0.01
+   ],
+   [
+    -0.03,
+    0.04,
+    -0.01,
+    0.0
+   ],
+   [
+    0.02,
+    -0.01,
+    0.0225,
+    0.005
+   ],
+   [
+    0.01,
+    0.0,
+    0.005,
+    0.0025
+   ]
+  ]
+ },
+ "expected": {
+  "weights": [
+   0.12012269317092719,
+   0.2661213818205738,
+   0.20632340329551863,
+   0.40743252171298033
+  ]
+ }
+}

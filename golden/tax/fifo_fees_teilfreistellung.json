@@ -1,0 +1,263 @@
+{
+ "name": "fifo_fees_teilfreistellung",
+ "description": "FIFO over several lots with fees; TF 0.3 / 0.15 / 0.0 in one pot; allowance 0 so every gain is taxed",
+ "input": {
+  "assets": [
+   {
+    "name": "world",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "mixed",
+    "teilfreistellung_rate": 0.15,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "bonds",
+    "teilfreistellung_rate": 0.0,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 0.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2023-01-10",
+    "shares": 10,
+    "price": 100.0,
+    "fee": 1.5
+   },
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2023-02-10",
+    "shares": 5,
+    "price": 110.0,
+    "fee": 1.0
+   },
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2023-03-10",
+    "shares": 8,
+    "price": 90.0,
+    "fee": 2.0
+   },
+   {
+    "op": "sell",
+    "asset": "world",
+    "date": "2023-04-10",
+    "shares": 12,
+    "price": 120.0,
+    "fee": 1.0
+   },
+   {
+    "op": "sell",
+    "asset": "world",
+    "date": "2023-05-10",
+    "shares": 7,
+    "price": 95.0,
+    "fee": 0.5
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2023-01-10",
+    "shares": 20,
+    "price": 50.0,
+    "fee": 1.0
+   },
+   {
+    "op": "sell",
+    "asset": "mixed",
+    "date": "2023-06-01",
+    "shares": 20,
+    "price": 60.0,
+    "fee": 1.0
+   },
+   {
+    "op": "buy",
+    "asset": "bonds",
+    "date": "2023-01-10",
+    "shares": 30,
+    "price": 20.0,
+    "fee": 0.0
+   },
+   {
+    "op": "buy",
+    "asset": "bonds",
+    "date": "2023-02-10",
+    "shares": 30,
+    "price": 21.0,
+    "fee": 1.0
+   },
+   {
+    "op": "sell",
+    "asset": "bonds",
+    "date": "2023-07-03",
+    "shares": 45,
+    "price": 20.5,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "finish",
+    "date": "2023-12-29"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   40.082087499999986,
+   -5.003337500000001,
+   0.0,
+   44.38912500000001,
+   0.0,
+   0.0,
+   1.582499999999996,
+   0.0,
+   0.0
+  ],
+  "sale_events": [
+   {
+    "date": "2023-04-10",
+    "year": 2023,
+    "asset": "world",
+    "shares": 12,
+    "price": 120.0,
+    "realized_gain": 217.09999999999994,
+    "tax_free_gain": 0.0,
+    "tax": 40.082087499999986
+   },
+   {
+    "date": "2023-05-10",
+    "year": 2023,
+    "asset": "world",
+    "shares": 7,
+    "price": 95.0,
+    "realized_gain": -27.10000000000001,
+    "tax_free_gain": 0.0,
+    "tax": -5.003337500000001
+   },
+   {
+    "date": "2023-06-01",
+    "year": 2023,
+    "asset": "mixed",
+    "shares": 20,
+    "price": 60.0,
+    "realized_gain": 198.00000000000006,
+    "tax_free_gain": 0.0,
+    "tax": 44.38912500000001
+   },
+   {
+    "date": "2023-07-03",
+    "year": 2023,
+    "asset": "bonds",
+    "shares": 45,
+    "price": 20.5,
+    "realized_gain": 5.999999999999975,
+    "tax_free_gain": 0.0,
+    "tax": 1.582499999999996
+   }
+  ],
+  "vorab_events": [],
+  "settlements": [
+   {
+    "date": "2023-04-10",
+    "year": 2023,
+    "kind": "capital_gains",
+    "tax": 40.082087499999986
+   },
+   {
+    "date": "2023-05-10",
+    "year": 2023,
+    "kind": "capital_gains",
+    "tax": -5.003337500000001
+   },
+   {
+    "date": "2023-06-01",
+    "year": 2023,
+    "kind": "capital_gains",
+    "tax": 44.38912500000001
+   },
+   {
+    "date": "2023-07-03",
+    "year": 2023,
+    "kind": "capital_gains",
+    "tax": 1.582499999999996
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2023,
+    "trade_count": 4,
+    "net_realized_gain": 394.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 307.29999999999995,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 81.05037499999999,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "world": [
+     {
+      "shares": 4,
+      "cost_ps": 90.25,
+      "vorab_ps": 0.0,
+      "bought": "2023-03-10"
+     }
+    ],
+    "mixed": [],
+    "bonds": [
+     {
+      "shares": 15,
+      "cost_ps": 21.033333333333335,
+      "vorab_ps": 0.0,
+      "bought": "2023-02-10"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "name": "generic_semicolon_all_kinds",
+ "description": "Generic CSV (semicolon): every kind, kinds in any case with spaces, a reverse split, optional columns",
+ "input": {
+  "format": "generic",
+  "text": "date;kind;security;name;asset_class;shares;price;fee;tax;amount\n2020-03-16;buy;IE00B4L5Y983;MSCI World;fund;10;40;1;;\n2020-03-16;cash;;;;;;;;1000\n2020-06-01; Buy ;US0000000001;Some Corp;STOCK;100;5;1;;\n2020-09-01;dividend;US0000000001;Some Corp;STOCK;100;;;3.96;15\n2020-12-01;Interest;;;;;;;0.5;2\n2021-01-04;vorab;IE00B4L5Y983;MSCI World;FUND;10;;;0.2;0\n2021-01-04;tax;;;;;;;-1.5;\n2021-03-01;split;US0000000001;Some Corp;STOCK;-90;;;;\n2021-06-01;sell;IE00B4L5Y983;MSCI World;FUND;4;60;1;5;\n2021-06-01;cash;;;;;;;;-500\n"
+ },
+ "expected": {
+  "transactions": [
+   {
+    "date": "2020-03-16",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 10.0,
+    "price": 40.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -401.0
+   },
+   {
+    "date": "2020-03-16",
+    "kind": "cash",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 1000.0
+   },
+   {
+    "date": "2020-06-01",
+    "kind": "buy",
+    "security": "US0000000001",
+    "name": "Some Corp",
+    "asset_class": "STOCK",
+    "shares": 100.0,
+    "price": 5.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -501.0
+   },
+   {
+    "date": "2020-09-01",
+    "kind": "dividend",
+    "security": "US0000000001",
+    "name": "Some Corp",
+    "asset_class": "STOCK",
+    "shares": 100.0,
+    "price": 0.0,
+    "gross": 15.0,
+    "fee": 0.0,
+    "tax": 3.96,
+    "cash": 11.04
+   },
+   {
+    "date": "2020-12-01",
+    "kind": "interest",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 2.0,
+    "fee": 0.0,
+    "tax": 0.5,
+    "cash": 1.5
+   },
+   {
+    "date": "2021-01-04",
+    "kind": "vorab",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 10.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.2,
+    "cash": -0.2
+   },
+   {
+    "date": "2021-01-04",
+    "kind": "tax",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": -1.5,
+    "cash": 1.5
+   },
+   {
+    "date": "2021-03-01",
+    "kind": "split",
+    "security": "US0000000001",
+    "name": "Some Corp",
+    "asset_class": "STOCK",
+    "shares": -90.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2021-06-01",
+    "kind": "cash",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -500.0
+   },
+   {
+    "date": "2021-06-01",
+    "kind": "sell",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 4.0,
+    "price": 60.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 5.0,
+    "cash": 234.0
+   }
+  ],
+  "positions": [
+   {
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 6.0
+   },
+   {
+    "security": "US0000000001",
+    "name": "Some Corp",
+    "asset_class": "STOCK",
+    "shares": 10.0
+   }
+  ],
+  "securities": [
+   {
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_world_1x",
+    "yahoo": "EUNL.DE",
+    "note": "known ISIN"
+   },
+   {
+    "security": "US0000000001",
+    "name": "Some Corp",
+    "asset_class": "STOCK",
+    "tax_type": "stock",
+    "proxy": "msci_north_america_1x",
+    "yahoo": "",
+    "note": "single share modelled by msci_north_america_1x: understates its own risk (or proxy=own)"
+   }
+  ],
+  "saved": "security,name,asset_class,tax_type,proxy,yahoo,note\nIE00B4L5Y983,MSCI World,FUND,equity_fund,msci_world_1x,EUNL.DE,known ISIN\nUS0000000001,Some Corp,STOCK,stock,msci_north_america_1x,,single share modelled by msci_north_america_1x: understates its own risk (or proxy=own)\n"
+ }
+}

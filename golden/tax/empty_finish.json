@@ -1,0 +1,56 @@
+{
+ "name": "empty_finish",
+ "description": "finish on a ledger that never saw an event returns 0",
+ "input": {
+  "assets": [
+   {
+    "name": "world",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "finish",
+    "date": "2023-12-29"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0
+  ],
+  "sale_events": [],
+  "vorab_events": [],
+  "settlements": [],
+  "year_summaries": [],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "world": []
+   }
+  }
+ }
+}

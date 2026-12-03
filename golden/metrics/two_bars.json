@@ -1,0 +1,27 @@
+{
+ "name": "two_bars",
+ "description": "two bars",
+ "input": {
+  "equity": [
+   1000.0,
+   1010.0
+  ],
+  "dates": [
+   "2021-01-04",
+   "2021-01-05"
+  ],
+  "cash_rate": [
+   0.02,
+   0.02
+  ],
+  "flows": null
+ },
+ "expected": {
+  "cagr": 36.877540751204215,
+  "sharpe": 0.0,
+  "sortino": 0.0,
+  "max_drawdown": 0.0,
+  "calmar": 0.0,
+  "irr": 36.877540751204215
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "name": "normalise_rest_zero",
+ "description": "the uncapped rest has no weight: it stays 0",
+ "input": {
+  "kind": "normalise",
+  "raw": [
+   [
+    "a",
+    1.0
+   ],
+   [
+    "b",
+    0.0
+   ]
+  ],
+  "caps": [
+   [
+    "a",
+    0.6
+   ]
+  ],
+  "total": 1.0
+ },
+ "expected": {
+  "weights": [
+   [
+    "a",
+    0.6
+   ],
+   [
+    "b",
+    0.0
+   ]
+  ]
+ }
+}

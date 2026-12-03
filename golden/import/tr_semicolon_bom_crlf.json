@@ -1,0 +1,244 @@
+{
+ "name": "tr_semicolon_bom_crlf",
+ "description": "The test fixture as a semicolon file with BOM and CRLF line ends",
+ "input": {
+  "format": "trade_republic",
+  "text": "\ufeff\"datetime\";\"date\";\"account_type\";\"category\";\"type\";\"asset_class\";\"name\";\"symbol\";\"shares\";\"price\";\"amount\";\"fee\";\"tax\";\"currency\";\"original_amount\";\"original_currency\";\"fx_rate\";\"description\";\"transaction_id\";\"value_date\";\"counterparty_name\";\"counterparty_iban\";\"payment_reference\"\r\n\"2023-01-02T10:00:00.000Z\";\"2023-01-02\";\"DEFAULT\";\"CASH\";\"CUSTOMER_INBOUND\";\"\";\"\";\"\";\"\";\"\";\"20000.00\";\"\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-01-03T10:00:00.000Z\";\"2023-01-03\";\"DEFAULT\";\"TRADING\";\"BUY\";\"FUND\";\"Core MSCI World USD (Acc)\";\"IE00B4L5Y983\";\"100\";\"70.0\";\"-7000.0\";\"-1.0\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-01-03T10:00:00.000Z\";\"2023-01-03\";\"DEFAULT\";\"TRADING\";\"BUY\";\"STOCK\";\"Netflix\";\"US64110L1061\";\"10\";\"300.0\";\"-3000.0\";\"-1.0\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-06-01T10:00:00.000Z\";\"2023-06-01\";\"DEFAULT\";\"TRADING\";\"BUY\";\"FUND\";\"Core MSCI World USD (Acc)\";\"IE00B4L5Y983\";\"50\";\"80.0\";\"-4000.0\";\"\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-07-03T10:00:00.000Z\";\"2023-07-03\";\"DEFAULT\";\"TRADING\";\"BUY\";\"CRYPTO\";\"Bitcoin\";\"BTC\";\"0.1\";\"30000.0\";\"-3000.0\";\"-1.0\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-09-01T10:00:00.000Z\";\"2023-09-01\";\"DEFAULT\";\"CASH\";\"DIVIDEND\";\"STOCK\";\"Netflix\";\"US64110L1061\";\"10\";\"\";\"100\";\"\";\"-26.38\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-09-02T10:00:00.000Z\";\"2023-09-02\";\"DEFAULT\";\"CASH\";\"DIVIDEND\";\"STOCK\";\"Netflix\";\"US64110L1061\";\"10\";\"\";\"-100\";\"\";\"26.38\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-09-02T10:00:00.000Z\";\"2023-09-02\";\"DEFAULT\";\"CASH\";\"DIVIDEND\";\"STOCK\";\"Netflix\";\"US64110L1061\";\"10\";\"\";\"40\";\"\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2023-12-01T10:00:00.000Z\";\"2023-12-01\";\"DEFAULT\";\"CASH\";\"INTEREST_PAYMENT\";\"\";\"\";\"\";\"\";\"\";\"50.00\";\"\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2024-01-29T10:00:00.000Z\";\"2024-01-29\";\"DEFAULT\";\"CASH\";\"EARNINGS\";\"FUND\";\"Core MSCI World USD (Acc)\";\"IE00B4L5Y983\";\"150\";\"\";\"0.00\";\"\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2024-03-01T10:00:00.000Z\";\"2024-03-01\";\"DEFAULT\";\"TRADING\";\"SELL\";\"CRYPTO\";\"Bitcoin\";\"BTC\";\"-0.05\";\"50000.0\";\"2500.0\";\"-1.0\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2024-05-02T10:00:00.000Z\";\"2024-05-02\";\"DEFAULT\";\"TRADING\";\"SELL\";\"FUND\";\"Core MSCI World USD (Acc)\";\"IE00B4L5Y983\";\"-120\";\"90.0\";\"10800.0\";\"-1.0\";\"-150.0\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2024-11-18T10:00:00.000Z\";\"2024-11-18\";\"DEFAULT\";\"CORPORATE_ACTION\";\"SPLIT\";\"STOCK\";\"Netflix\";\"US64110L1061\";\"90\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2024-12-02T10:00:00.000Z\";\"2024-12-02\";\"DEFAULT\";\"CASH\";\"CARD_TRANSACTION\";\"\";\"Bakery\";\"\";\"\";\"\";\"-12.50\";\"\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n\"2024-12-02T10:00:00.000Z\";\"2024-12-02\";\"JUNIOR\";\"CASH\";\"TRANSFER_IN\";\"\";\"\";\"\";\"\";\"\";\"500.00\";\"\";\"\";\"EUR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"\r\n"
+ },
+ "expected": {
+  "transactions": [
+   {
+    "date": "2023-01-02",
+    "kind": "cash",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 20000.0
+   },
+   {
+    "date": "2023-01-03",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 100.0,
+    "price": 70.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": -7001.0
+   },
+   {
+    "date": "2023-01-03",
+    "kind": "buy",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 300.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2023-06-01",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 50.0,
+    "price": 80.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": -4000.0
+   },
+   {
+    "date": "2023-07-03",
+    "kind": "buy",
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "shares": 0.1,
+    "price": 30000.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2023-09-01",
+    "kind": "dividend",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 0.0,
+    "gross": 100.0,
+    "fee": -0.0,
+    "tax": 26.38,
+    "cash": 73.62
+   },
+   {
+    "date": "2023-09-02",
+    "kind": "dividend",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 0.0,
+    "gross": -100.0,
+    "fee": -0.0,
+    "tax": -26.38,
+    "cash": -73.62
+   },
+   {
+    "date": "2023-09-02",
+    "kind": "dividend",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 10.0,
+    "price": 0.0,
+    "gross": 40.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 40.0
+   },
+   {
+    "date": "2023-12-01",
+    "kind": "interest",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 50.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 50.0
+   },
+   {
+    "date": "2024-01-29",
+    "kind": "vorab",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 150.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2024-03-01",
+    "kind": "sell",
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "shares": 0.05,
+    "price": 50000.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": -0.0,
+    "cash": 2499.0
+   },
+   {
+    "date": "2024-05-02",
+    "kind": "sell",
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 120.0,
+    "price": 90.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 150.0,
+    "cash": 10649.0
+   },
+   {
+    "date": "2024-11-18",
+    "kind": "split",
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 90.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2024-12-02",
+    "kind": "cash",
+    "security": "",
+    "name": "Bakery",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": -0.0,
+    "tax": -0.0,
+    "cash": -12.5
+   }
+  ],
+  "positions": [
+   {
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "shares": 0.05
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "shares": 30.0
+   },
+   {
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "shares": 100.0
+   }
+  ],
+  "securities": [
+   {
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "btc_eur",
+    "yahoo": "BTC-EUR",
+    "note": ""
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "name": "Core MSCI World USD (Acc)",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_world_1x",
+    "yahoo": "EUNL.DE",
+    "note": "known ISIN"
+   },
+   {
+    "security": "US64110L1061",
+    "name": "Netflix",
+    "asset_class": "STOCK",
+    "tax_type": "stock",
+    "proxy": "msci_north_america_1x",
+    "yahoo": "",
+    "note": "single share modelled by msci_north_america_1x: understates its own risk (or proxy=own)"
+   }
+  ],
+  "saved": "security,name,asset_class,tax_type,proxy,yahoo,note\nBTC,Bitcoin,CRYPTO,crypto,btc_eur,BTC-EUR,\nIE00B4L5Y983,Core MSCI World USD (Acc),FUND,equity_fund,msci_world_1x,EUNL.DE,known ISIN\nUS64110L1061,Netflix,STOCK,stock,msci_north_america_1x,,single share modelled by msci_north_america_1x: understates its own risk (or proxy=own)\n"
+ }
+}

@@ -1,0 +1,907 @@
+{
+ "name": "multi_year_sequence",
+ "description": "2018-2025: three funds and gold, yearly marks with Vorab (none in 2021/2022), interest, dividends, losses carried, several rollovers and finish",
+ "input": {
+  "assets": [
+   {
+    "name": "world",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "bonds",
+    "teilfreistellung_rate": 0.0,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "mixed",
+    "teilfreistellung_rate": 0.15,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "gold",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "mark",
+    "date": "2018-01-02",
+    "prices": {
+     "world": 115.42,
+     "bonds": 52.36,
+     "mixed": 80.46,
+     "gold": 1092.44
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2018-01-02",
+    "shares": 100,
+    "price": 115.42,
+    "fee": 1.0
+   },
+   {
+    "op": "buy",
+    "asset": "bonds",
+    "date": "2018-01-02",
+    "shares": 200,
+    "price": 52.36,
+    "fee": 1.0
+   },
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2018-01-02",
+    "shares": 5,
+    "price": 1092.44,
+    "fee": 1.0
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2018-04-03",
+    "shares": 10,
+    "price": 81.26,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2018-06-29",
+    "amount": 120.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2018-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2018-11-01",
+    "shares": 2,
+    "price": 1201.68,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2018-12-28",
+    "prices": {
+     "world": 115.6,
+     "bonds": 52.22,
+     "mixed": 79.92,
+     "gold": 1055.53
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2019-01-02",
+    "prices": {
+     "world": 124.1,
+     "bonds": 49.43,
+     "mixed": 101.99,
+     "gold": 1038.38
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2019-04-03",
+    "shares": 10,
+    "price": 103.01,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2019-06-29",
+    "amount": 130.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2019-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "sell",
+    "asset": "world",
+    "date": "2019-09-02",
+    "shares": 25,
+    "price": 127.82,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2019-12-28",
+    "prices": {
+     "world": 129.67,
+     "bonds": 49.39,
+     "mixed": 104.84,
+     "gold": 1047.21
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2020-01-02",
+    "prices": {
+     "world": 130.13,
+     "bonds": 42.33,
+     "mixed": 84.33,
+     "gold": 1116.14
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2020-04-03",
+    "shares": 10,
+    "price": 85.17,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2020-06-29",
+    "amount": 140.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2020-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "sell",
+    "asset": "bonds",
+    "date": "2020-10-01",
+    "shares": 60,
+    "price": 38.1,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2020-12-28",
+    "prices": {
+     "world": 132.99,
+     "bonds": 40.94,
+     "mixed": 83.32,
+     "gold": 1125.39
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2021-01-02",
+    "prices": {
+     "world": 136.37,
+     "bonds": 42.19,
+     "mixed": 94.45,
+     "gold": 1047.66
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2021-04-03",
+    "shares": 10,
+    "price": 95.39,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2021-06-29",
+    "amount": 150.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2021-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "sell",
+    "asset": "world",
+    "date": "2021-09-02",
+    "shares": 25,
+    "price": 140.46,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2021-12-28",
+    "prices": {
+     "world": 137.91,
+     "bonds": 41.81,
+     "mixed": 96.16,
+     "gold": 1033.19
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2022-01-02",
+    "prices": {
+     "world": 157.83,
+     "bonds": 36.32,
+     "mixed": 101.62,
+     "gold": 1166.76
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2022-04-03",
+    "shares": 10,
+    "price": 102.64,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2022-06-29",
+    "amount": 160.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2022-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "sell",
+    "asset": "bonds",
+    "date": "2022-10-01",
+    "shares": 60,
+    "price": 32.69,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2022-12-28",
+    "prices": {
+     "world": 158.25,
+     "bonds": 35.62,
+     "mixed": 101.07,
+     "gold": 1176.21
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2023-01-02",
+    "prices": {
+     "world": 172.45,
+     "bonds": 41.49,
+     "mixed": 92.16,
+     "gold": 1184.06
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2023-04-03",
+    "shares": 10,
+    "price": 93.08,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2023-06-29",
+    "amount": 170.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2023-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2023-11-01",
+    "shares": 3,
+    "price": 1302.47,
+    "fee": 1.0
+   },
+   {
+    "op": "sell",
+    "asset": "mixed",
+    "date": "2023-11-01",
+    "shares": 35,
+    "price": 87.55,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2023-12-28",
+    "prices": {
+     "world": 174.74,
+     "bonds": 42.01,
+     "mixed": 95.44,
+     "gold": 1175.42
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2024-01-02",
+    "prices": {
+     "world": 204.71,
+     "bonds": 51.38,
+     "mixed": 90.36,
+     "gold": 1047.13
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2024-04-03",
+    "shares": 10,
+    "price": 91.26,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2024-06-29",
+    "amount": 180.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2024-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "sell",
+    "asset": "world",
+    "date": "2024-09-02",
+    "shares": 25,
+    "price": 210.85,
+    "fee": 1.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2024-12-28",
+    "prices": {
+     "world": 198.19,
+     "bonds": 51.94,
+     "mixed": 92.75,
+     "gold": 1061.78
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2025-01-02",
+    "prices": {
+     "world": 219.45,
+     "bonds": 50.96,
+     "mixed": 98.09,
+     "gold": 962.69
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "mixed",
+    "date": "2025-04-03",
+    "shares": 10,
+    "price": 99.07,
+    "fee": 1.0
+   },
+   {
+    "op": "interest",
+    "date": "2025-06-29",
+    "amount": 190.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2025-07-14",
+    "amount": 150.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "mark",
+    "date": "2025-12-28",
+    "prices": {
+     "world": 230.19,
+     "bonds": 52.32,
+     "mixed": 100.66,
+     "gold": 1000.5
+    }
+   },
+   {
+    "op": "finish",
+    "date": "2025-12-30"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   775.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   539.4250000000006,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1000.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   899.1606819500001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1000.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1000.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   82.61531259962486,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   810.1859941500004,
+   0.0,
+   0.0
+  ],
+  "sale_events": [
+   {
+    "date": "2018-11-01",
+    "year": 2018,
+    "asset": "gold",
+    "shares": 2,
+    "price": 1201.68,
+    "realized_gain": 217.07999999999993,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2019-09-02",
+    "year": 2019,
+    "asset": "world",
+    "shares": 25,
+    "price": 127.82,
+    "realized_gain": 304.24999999999983,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2020-10-01",
+    "year": 2020,
+    "asset": "bonds",
+    "shares": 60,
+    "price": 38.1,
+    "realized_gain": -856.9000000000001,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2021-09-02",
+    "year": 2021,
+    "asset": "world",
+    "shares": 25,
+    "price": 140.46,
+    "realized_gain": 607.3628075000001,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2022-10-01",
+    "year": 2022,
+    "asset": "bonds",
+    "shares": 60,
+    "price": 32.69,
+    "realized_gain": -1181.5000000000002,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2023-11-01",
+    "year": 2023,
+    "asset": "gold",
+    "shares": 3,
+    "price": 1302.47,
+    "realized_gain": 628.4899999999998,
+    "tax_free_gain": 628.4899999999998,
+    "tax": 0.0
+   },
+   {
+    "date": "2023-11-01",
+    "year": 2023,
+    "asset": "mixed",
+    "shares": 35,
+    "price": 87.55,
+    "realized_gain": -118.09676300000027,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2024-09-02",
+    "year": 2024,
+    "asset": "world",
+    "shares": 25,
+    "price": 210.85,
+    "realized_gain": 2309.8628074999997,
+    "tax_free_gain": 0.0,
+    "tax": 82.61531259962486
+   }
+  ],
+  "vorab_events": [
+   {
+    "date": "2019-01-02",
+    "year": 2018,
+    "asset": "world",
+    "basiszins": 0.0087,
+    "per_unit": 0.1799999999999926,
+    "vorabpauschale_gross": 17.99999999999926,
+    "tax": 0.0
+   },
+   {
+    "date": "2020-01-02",
+    "year": 2019,
+    "asset": "world",
+    "basiszins": 0.0052,
+    "per_unit": 0.4517239999999999,
+    "vorabpauschale_gross": 33.87929999999999,
+    "tax": 0.0
+   },
+   {
+    "date": "2020-01-02",
+    "year": 2019,
+    "asset": "mixed",
+    "basiszins": 0.0052,
+    "per_unit": 0.37124359999999995,
+    "vorabpauschale_gross": 6.496762999999999,
+    "tax": 0.0
+   },
+   {
+    "date": "2021-01-02",
+    "year": 2020,
+    "asset": "world",
+    "basiszins": 0.0007,
+    "per_unit": 0.06376369999999999,
+    "vorabpauschale_gross": 4.782277499999999,
+    "tax": 0.0
+   },
+   {
+    "date": "2024-01-02",
+    "year": 2023,
+    "asset": "world",
+    "basiszins": 0.0255,
+    "per_unit": 2.2900000000000205,
+    "vorabpauschale_gross": 114.50000000000102,
+    "tax": 0.0
+   },
+   {
+    "date": "2024-01-02",
+    "year": 2023,
+    "asset": "bonds",
+    "basiszins": 0.0255,
+    "per_unit": 0.519999999999996,
+    "vorabpauschale_gross": 41.59999999999968,
+    "tax": 0.0
+   },
+   {
+    "date": "2024-01-02",
+    "year": 2023,
+    "asset": "mixed",
+    "basiszins": 0.0255,
+    "per_unit": 1.6450559999999996,
+    "vorabpauschale_gross": 37.01375999999999,
+    "tax": 0.0
+   },
+   {
+    "date": "2025-01-02",
+    "year": 2024,
+    "asset": "bonds",
+    "basiszins": 0.0229,
+    "per_unit": 0.5599999999999952,
+    "vorabpauschale_gross": 44.79999999999961,
+    "tax": 0.0
+   },
+   {
+    "date": "2025-01-02",
+    "year": 2024,
+    "asset": "mixed",
+    "basiszins": 0.0229,
+    "per_unit": 1.4484707999999997,
+    "vorabpauschale_gross": 47.075300999999996,
+    "tax": 0.0
+   }
+  ],
+  "settlements": [
+   {
+    "date": "2024-09-02",
+    "year": 2024,
+    "kind": "capital_gains",
+    "tax": 82.61531259962486
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2018,
+    "trade_count": 1,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 0.0,
+    "interest": 120.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 225.0,
+    "allowance_used": 225.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 217.07999999999993,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2019,
+    "trade_count": 1,
+    "net_realized_gain": 304.24999999999983,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 17.99999999999926,
+    "interest": 130.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 460.57499999999936,
+    "allowance_used": 460.57499999999936,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2020,
+    "trade_count": 1,
+    "net_realized_gain": -856.9000000000001,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 40.376062999999995,
+    "interest": 140.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": -582.6622414500001,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": -582.6622414500001,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2021,
+    "trade_count": 1,
+    "net_realized_gain": 607.3628075000001,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 4.782277499999999,
+    "interest": 150.0,
+    "loss_carryforward_start": -582.6622414500001,
+    "taxable_income": 100.83931804999986,
+    "allowance_used": 100.83931804999986,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2022,
+    "trade_count": 1,
+    "net_realized_gain": -1181.5000000000002,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 0.0,
+    "interest": 160.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": -916.5000000000002,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": -916.5000000000002,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2023,
+    "trade_count": 2,
+    "net_realized_gain": -118.09676300000027,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 0.0,
+    "interest": 170.0,
+    "loss_carryforward_start": -916.5000000000002,
+    "taxable_income": -741.8822485500004,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": -741.8822485500004,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2024,
+    "trade_count": 1,
+    "net_realized_gain": 2309.8628074999997,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 193.1137600000007,
+    "interest": 180.0,
+    "loss_carryforward_start": -741.8822485500004,
+    "taxable_income": 1313.2334126999995,
+    "allowance_used": 1000.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 82.61531259962486,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2025,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 105.0,
+    "vorabpauschale": 91.87530099999961,
+    "interest": 190.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 379.8140058499996,
+    "allowance_used": 379.8140058499996,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "world": [
+     {
+      "shares": 25,
+      "cost_ps": 115.43,
+      "vorab_ps": 2.985487700000013,
+      "bought": "2018-01-02"
+     }
+    ],
+    "bonds": [
+     {
+      "shares": 80,
+      "cost_ps": 52.365,
+      "vorab_ps": 1.0799999999999912,
+      "bought": "2018-01-02"
+     }
+    ],
+    "mixed": [
+     {
+      "shares": 5,
+      "cost_ps": 95.49,
+      "vorab_ps": 3.0935267999999994,
+      "bought": "2021-04-03"
+     },
+     {
+      "shares": 10,
+      "cost_ps": 102.74000000000001,
+      "vorab_ps": 3.0935267999999994,
+      "bought": "2022-04-03"
+     },
+     {
+      "shares": 10,
+      "cost_ps": 93.17999999999999,
+      "vorab_ps": 2.6822627999999993,
+      "bought": "2023-04-03"
+     },
+     {
+      "shares": 10,
+      "cost_ps": 91.36,
+      "vorab_ps": 1.0863530999999997,
+      "bought": "2024-04-03"
+     },
+     {
+      "shares": 10,
+      "cost_ps": 99.16999999999999,
+      "vorab_ps": 0.0,
+      "bought": "2025-04-03"
+     }
+    ],
+    "gold": []
+   }
+  }
+ }
+}

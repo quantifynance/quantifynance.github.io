@@ -1,0 +1,247 @@
+{
+ "name": "private_sale_freigrenze_and_loss_carry",
+ "description": "2022 private loss -500 carried; 2023 gain 999.99 below the Freigrenze (nothing due, carry kept); 2024 gain 1000.00 taxed in full after the carry; 2025 gain 1000.00 with nothing carried",
+ "input": {
+  "assets": [
+   {
+    "name": "gold",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2022-01-03",
+    "shares": 1,
+    "price": 1000.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2022-06-01",
+    "shares": 1,
+    "price": 500.0,
+    "fee": 0.0
+   },
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2023-01-02",
+    "shares": 1,
+    "price": 1000.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2023-06-01",
+    "shares": 1,
+    "price": 1999.99,
+    "fee": 0.0
+   },
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2024-01-02",
+    "shares": 1,
+    "price": 1000.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2024-06-03",
+    "shares": 1,
+    "price": 2000.0,
+    "fee": 0.0
+   },
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2025-01-02",
+    "shares": 1,
+    "price": 1000.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2025-06-02",
+    "shares": 1,
+    "price": 2000.0,
+    "fee": 0.0
+   },
+   {
+    "op": "finish",
+    "date": "2025-12-30"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   221.54999999999998,
+   0.0,
+   443.09999999999997
+  ],
+  "sale_events": [
+   {
+    "date": "2022-06-01",
+    "year": 2022,
+    "asset": "gold",
+    "shares": 1,
+    "price": 500.0,
+    "realized_gain": -500.0,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2023-06-01",
+    "year": 2023,
+    "asset": "gold",
+    "shares": 1,
+    "price": 1999.99,
+    "realized_gain": 999.99,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2024-06-03",
+    "year": 2024,
+    "asset": "gold",
+    "shares": 1,
+    "price": 2000.0,
+    "realized_gain": 1000.0,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2025-06-02",
+    "year": 2025,
+    "asset": "gold",
+    "shares": 1,
+    "price": 2000.0,
+    "realized_gain": 1000.0,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   }
+  ],
+  "vorab_events": [],
+  "settlements": [
+   {
+    "date": "2025-01-02",
+    "year": 2024,
+    "kind": "private_sale",
+    "tax": 221.54999999999998
+   },
+   {
+    "date": "2025-12-30",
+    "year": 2025,
+    "kind": "private_sale",
+    "tax": 443.09999999999997
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2022,
+    "trade_count": 1,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": -500.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2023,
+    "trade_count": 1,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 999.99,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2024,
+    "trade_count": 1,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 1000.0,
+    "private_sale_tax": 221.54999999999998
+   },
+   {
+    "year": 2025,
+    "trade_count": 1,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 1000.0,
+    "private_sale_tax": 443.09999999999997
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "gold": []
+   }
+  }
+ }
+}

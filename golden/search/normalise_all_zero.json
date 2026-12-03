@@ -1,0 +1,31 @@
+{
+ "name": "normalise_all_zero",
+ "description": "all raw zero: equal weights",
+ "input": {
+  "kind": "normalise",
+  "raw": [
+   [
+    "a",
+    0.0
+   ],
+   [
+    "b",
+    0.0
+   ]
+  ],
+  "caps": [],
+  "total": 1.0
+ },
+ "expected": {
+  "weights": [
+   [
+    "a",
+    0.5
+   ],
+   [
+    "b",
+    0.5
+   ]
+  ]
+ }
+}

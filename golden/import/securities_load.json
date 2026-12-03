@@ -1,0 +1,67 @@
+{
+ "name": "securities_load",
+ "description": "A saved securities table",
+ "input": {
+  "format": "securities",
+  "text": "security,name,asset_class,tax_type,proxy,yahoo,note\nBTC,Bitcoin,CRYPTO,crypto,btc_eur,BTC-EUR,\nDE000A0S9GB0,Xetra-Gold,FUND,gold_etc,gold_eur,4GLD.DE,known ISIN\nETH,Ethereum,CRYPTO,crypto,eth_eur,ETH-EUR,\nFR0010755611,Amundi MSCI USA Daily 2x,FUND,equity_fund,msci_north_america_2x,CL2.PA,known ISIN\nIE00BK5BQT80,FTSE All-World,FUND,equity_fund,msci_world_1x,VWCE.DE,known ISIN\nSOL,Solana,CRYPTO,crypto,btc_eur,SOL-EUR,altcoin modelled by BTC: understates its risk\n"
+ },
+ "expected": {
+  "securities": [
+   {
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "btc_eur",
+    "yahoo": "BTC-EUR",
+    "note": ""
+   },
+   {
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "tax_type": "gold_etc",
+    "proxy": "gold_eur",
+    "yahoo": "4GLD.DE",
+    "note": "known ISIN"
+   },
+   {
+    "security": "ETH",
+    "name": "Ethereum",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "eth_eur",
+    "yahoo": "ETH-EUR",
+    "note": ""
+   },
+   {
+    "security": "FR0010755611",
+    "name": "Amundi MSCI USA Daily 2x",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_north_america_2x",
+    "yahoo": "CL2.PA",
+    "note": "known ISIN"
+   },
+   {
+    "security": "IE00BK5BQT80",
+    "name": "FTSE All-World",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_world_1x",
+    "yahoo": "VWCE.DE",
+    "note": "known ISIN"
+   },
+   {
+    "security": "SOL",
+    "name": "Solana",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "btc_eur",
+    "yahoo": "SOL-EUR",
+    "note": "altcoin modelled by BTC: understates its risk"
+   }
+  ],
+  "saved": "security,name,asset_class,tax_type,proxy,yahoo,note\nBTC,Bitcoin,CRYPTO,crypto,btc_eur,BTC-EUR,\nDE000A0S9GB0,Xetra-Gold,FUND,gold_etc,gold_eur,4GLD.DE,known ISIN\nETH,Ethereum,CRYPTO,crypto,eth_eur,ETH-EUR,\nFR0010755611,Amundi MSCI USA Daily 2x,FUND,equity_fund,msci_north_america_2x,CL2.PA,known ISIN\nIE00BK5BQT80,FTSE All-World,FUND,equity_fund,msci_world_1x,VWCE.DE,known ISIN\nSOL,Solana,CRYPTO,crypto,btc_eur,SOL-EUR,altcoin modelled by BTC: understates its risk\n"
+ }
+}

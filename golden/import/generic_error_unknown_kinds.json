@@ -1,0 +1,11 @@
+{
+ "name": "generic_error_unknown_kinds",
+ "description": "A transfer kind",
+ "input": {
+  "format": "generic",
+  "text": "date,kind,security,shares,price\n2022-01-03,transfer,BTC,1,1\n"
+ },
+ "expected": {
+  "error": "unknown kinds"
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "name": "stocks",
+ "description": "Single shares: a share loss carried in its own pot, later offset by a share gain; dividends; a fund gain the share loss cannot offset",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-01-10",
+    "kind": "buy",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 100.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -1001.0
+   },
+   {
+    "date": "2023-01-10",
+    "kind": "buy",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 20,
+    "price": 50.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -1001.0
+   },
+   {
+    "date": "2023-01-10",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 10,
+    "price": 80.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -801.0
+   },
+   {
+    "date": "2023-05-02",
+    "kind": "sell",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 20,
+    "price": 30.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 599.0
+   },
+   {
+    "date": "2023-06-01",
+    "kind": "dividend",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 0.0,
+    "gross": 15.0,
+    "fee": 0.0,
+    "tax": 3.96,
+    "cash": 11.04
+   },
+   {
+    "date": "2023-11-02",
+    "kind": "sell",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 5,
+    "price": 95.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 474.0
+   },
+   {
+    "date": "2024-03-01",
+    "kind": "sell",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 4,
+    "price": 180.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 30.0,
+    "cash": 689.0
+   },
+   {
+    "date": "2024-04-02",
+    "kind": "buy",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 40.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -401.0
+   }
+  ],
+  "assets": [
+   {
+    "name": "DE0000000002",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": false,
+    "stock": true
+   },
+   {
+    "name": "IE00B4L5Y983",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "US0000000001",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": false,
+    "stock": true
+   }
+  ],
+  "prices": {
+   "US0000000001": [
+    [
+     "2024-12-30",
+     150.0
+    ]
+   ],
+   "DE0000000002": [
+    [
+     "2024-12-30",
+     45.0
+    ]
+   ]
+  },
+  "basiszins": {
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "as_of": "2024-12-31",
+  "allowance": 100.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "as_of": "2024-12-31",
+  "cash": -1430.96,
+  "lots": [
+   {
+    "security": "DE0000000002",
+    "bought": "2024-04-02",
+    "shares": 10,
+    "cost_ps": 40.1,
+    "vorab_ps": 0.0,
+    "price": 45.0,
+    "value": 450.0,
+    "taxable_gain": 48.999999999999986,
+    "tax_free_from": null
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "bought": "2023-01-10",
+    "shares": 5,
+    "cost_ps": 80.1,
+    "vorab_ps": 1.428,
+    "price": 95.0,
+    "value": 475.0,
+    "taxable_gain": 67.36000000000003,
+    "tax_free_from": null
+   },
+   {
+    "security": "US0000000001",
+    "bought": "2023-01-10",
+    "shares": 6,
+    "cost_ps": 100.1,
+    "vorab_ps": 0.0,
+    "price": 150.0,
+    "value": 900.0,
+    "taxable_gain": 299.40000000000003,
+    "tax_free_from": null
+   }
+  ],
+  "positions": [
+   {
+    "security": "US0000000001",
+    "shares": 6,
+    "price": 150.0,
+    "value": 900.0,
+    "cost": 600.5999999999999,
+    "taxable_gain": 299.40000000000003,
+    "tax_if_sold_now": 31.913222500000014,
+    "weight": 0.4931506849315068
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "shares": 5,
+    "price": 95.0,
+    "value": 475.0,
+    "cost": 400.5,
+    "taxable_gain": 67.36000000000003,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.2602739726027397
+   },
+   {
+    "security": "DE0000000002",
+    "shares": 10,
+    "price": 45.0,
+    "value": 450.0,
+    "cost": 401.0,
+    "taxable_gain": 48.999999999999986,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.2465753424657534
+   }
+  ],
+  "tax_check": [
+   {
+    "year": 2023,
+    "broker": 3.96,
+    "ledger": 0.0,
+    "difference": -3.96
+   },
+   {
+    "year": 2024,
+    "broker": 30.0,
+    "ledger": 0.0,
+    "difference": -30.0
+   }
+  ],
+  "prices_now": {
+   "US0000000001": 150.0,
+   "DE0000000002": 45.0,
+   "IE00B4L5Y983": 95.0
+  },
+  "ledger": {
+   "year": 2024,
+   "loss_carry": 0.0,
+   "stock_loss_carry": -401.99999999999994,
+   "private_loss_carry": 0.0,
+   "sale_events": [
+    {
+     "date": "2023-05-02",
+     "year": 2023,
+     "asset": "DE0000000002",
+     "shares": 20,
+     "price": 30.0,
+     "realized_gain": -401.99999999999994,
+     "tax_free_gain": 0.0,
+     "tax": 0.0
+    },
+    {
+     "date": "2023-11-02",
+     "year": 2023,
+     "asset": "IE00B4L5Y983",
+     "shares": 5,
+     "price": 95.0,
+     "realized_gain": 73.50000000000003,
+     "tax_free_gain": 0.0,
+     "tax": 0.0
+    },
+    {
+     "date": "2024-03-01",
+     "year": 2024,
+     "asset": "US0000000001",
+     "shares": 4,
+     "price": 180.0,
+     "realized_gain": 318.6,
+     "tax_free_gain": 0.0,
+     "tax": 0.0
+    }
+   ],
+   "vorab_events": [
+    {
+     "date": "2024-01-01",
+     "year": 2023,
+     "asset": "IE00B4L5Y983",
+     "basiszins": 0.0255,
+     "per_unit": 1.428,
+     "vorabpauschale_gross": 7.14,
+     "tax": 0.0
+    }
+   ],
+   "settlements": [],
+   "year_summaries": [
+    {
+     "year": 2023,
+     "trade_count": 2,
+     "net_realized_gain": 73.50000000000003,
+     "stock_gain": -401.99999999999994,
+     "dividends_taxable": 15.0,
+     "vorabpauschale": 0.0,
+     "interest": 0.0,
+     "loss_carryforward_start": 0.0,
+     "taxable_income": 66.45000000000002,
+     "allowance_used": 66.45000000000002,
+     "loss_carryforward_end": 0.0,
+     "tax": 0.0,
+     "private_sale_gain": 0.0,
+     "private_sale_tax": 0.0
+    }
+   ]
+  }
+ }
+}

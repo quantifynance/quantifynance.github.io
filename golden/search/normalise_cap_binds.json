@@ -1,0 +1,44 @@
+{
+ "name": "normalise_cap_binds",
+ "description": "a capped at 0.5",
+ "input": {
+  "kind": "normalise",
+  "raw": [
+   [
+    "a",
+    0.9
+   ],
+   [
+    "b",
+    0.1
+   ],
+   [
+    "c",
+    0.0
+   ]
+  ],
+  "caps": [
+   [
+    "a",
+    0.5
+   ]
+  ],
+  "total": 1.0
+ },
+ "expected": {
+  "weights": [
+   [
+    "a",
+    0.5
+   ],
+   [
+    "b",
+    0.5
+   ],
+   [
+    "c",
+    0.0
+   ]
+  ]
+ }
+}

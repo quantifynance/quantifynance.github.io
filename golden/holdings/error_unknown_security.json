@@ -1,0 +1,140 @@
+{
+ "name": "error_unknown_security",
+ "description": "The securities table lacks a traded security",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-01-10",
+    "kind": "buy",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 100.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -1001.0
+   },
+   {
+    "date": "2023-01-10",
+    "kind": "buy",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 20,
+    "price": 50.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -1001.0
+   },
+   {
+    "date": "2023-01-10",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 10,
+    "price": 80.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -801.0
+   },
+   {
+    "date": "2023-05-02",
+    "kind": "sell",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 20,
+    "price": 30.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 599.0
+   },
+   {
+    "date": "2023-06-01",
+    "kind": "dividend",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 0.0,
+    "gross": 15.0,
+    "fee": 0.0,
+    "tax": 3.96,
+    "cash": 11.04
+   },
+   {
+    "date": "2023-11-02",
+    "kind": "sell",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 5,
+    "price": 95.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 474.0
+   },
+   {
+    "date": "2024-03-01",
+    "kind": "sell",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 4,
+    "price": 180.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 30.0,
+    "cash": 689.0
+   },
+   {
+    "date": "2024-04-02",
+    "kind": "buy",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 40.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -401.0
+   }
+  ],
+  "assets": [
+   {
+    "name": "IE00B4L5Y983",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "US0000000001",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": false,
+    "stock": true
+   }
+  ],
+  "prices": {},
+  "basiszins": {
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "as_of": "2024-12-31",
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "error": "securities table lacks"
+ }
+}

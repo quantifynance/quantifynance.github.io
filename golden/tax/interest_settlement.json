@@ -1,0 +1,182 @@
+{
+ "name": "interest_settlement",
+ "description": "interest is taxed at the next sale and at year end (rollover and finish), not when credited",
+ "input": {
+  "assets": [
+   {
+    "name": "bonds",
+    "teilfreistellung_rate": 0.0,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "interest",
+    "date": "2023-01-31",
+    "amount": 300.0
+   },
+   {
+    "op": "interest",
+    "date": "2023-02-28",
+    "amount": 400.0
+   },
+   {
+    "op": "buy",
+    "asset": "bonds",
+    "date": "2023-01-03",
+    "shares": 100,
+    "price": 10.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "bonds",
+    "date": "2023-03-01",
+    "shares": 50,
+    "price": 20.0,
+    "fee": 0.0
+   },
+   {
+    "op": "interest",
+    "date": "2023-06-30",
+    "amount": 600.0
+   },
+   {
+    "op": "interest",
+    "date": "2023-12-29",
+    "amount": 200.0
+   },
+   {
+    "op": "mark",
+    "date": "2024-01-02",
+    "prices": {
+     "bonds": 20.0
+    }
+   },
+   {
+    "op": "interest",
+    "date": "2024-03-28",
+    "amount": 1500.0
+   },
+   {
+    "op": "finish",
+    "date": "2024-12-30"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   52.75,
+   0.0,
+   0.0,
+   211.0,
+   0.0,
+   131.875
+  ],
+  "sale_events": [
+   {
+    "date": "2023-03-01",
+    "year": 2023,
+    "asset": "bonds",
+    "shares": 50,
+    "price": 20.0,
+    "realized_gain": 500.0,
+    "tax_free_gain": 0.0,
+    "tax": 52.75
+   }
+  ],
+  "vorab_events": [],
+  "settlements": [
+   {
+    "date": "2023-03-01",
+    "year": 2023,
+    "kind": "capital_gains",
+    "tax": 52.75
+   },
+   {
+    "date": "2024-01-02",
+    "year": 2023,
+    "kind": "interest",
+    "tax": 211.0
+   },
+   {
+    "date": "2024-12-30",
+    "year": 2024,
+    "kind": "interest",
+    "tax": 131.875
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2023,
+    "trade_count": 1,
+    "net_realized_gain": 500.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 1500.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 2000.0,
+    "allowance_used": 1000.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 263.75,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2024,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 1500.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 1500.0,
+    "allowance_used": 1000.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 131.875,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "bonds": [
+     {
+      "shares": 50,
+      "cost_ps": 10.0,
+      "vorab_ps": 0.0,
+      "bought": "2023-01-03"
+     }
+    ]
+   }
+  }
+ }
+}

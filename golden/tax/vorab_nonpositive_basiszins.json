@@ -1,0 +1,257 @@
+{
+ "name": "vorab_nonpositive_basiszins",
+ "description": "held 2020-2023: 2020 tiny positive Basiszins, 2021 negative and 2022 negative give no Vorab, 2023 does",
+ "input": {
+  "assets": [
+   {
+    "name": "world",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 0.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "mark",
+    "date": "2020-01-02",
+    "prices": {
+     "world": 100.0
+    }
+   },
+   {
+    "op": "buy",
+    "asset": "world",
+    "date": "2020-01-02",
+    "shares": 100,
+    "price": 100.0,
+    "fee": 0.0
+   },
+   {
+    "op": "mark",
+    "date": "2020-12-30",
+    "prices": {
+     "world": 110.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2021-01-04",
+    "prices": {
+     "world": 110.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2021-12-30",
+    "prices": {
+     "world": 130.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2022-01-03",
+    "prices": {
+     "world": 131.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2022-12-30",
+    "prices": {
+     "world": 140.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2023-01-02",
+    "prices": {
+     "world": 140.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2023-12-29",
+    "prices": {
+     "world": 150.0
+    }
+   },
+   {
+    "op": "mark",
+    "date": "2024-01-02",
+    "prices": {
+     "world": 150.0
+    }
+   },
+   {
+    "op": "finish",
+    "date": "2024-03-01"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   0.9046624999999998,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   46.137787499999995,
+   0.0
+  ],
+  "sale_events": [],
+  "vorab_events": [
+   {
+    "date": "2021-01-04",
+    "year": 2020,
+    "asset": "world",
+    "basiszins": 0.0007,
+    "per_unit": 0.048999999999999995,
+    "vorabpauschale_gross": 4.8999999999999995,
+    "tax": 0.9046624999999999
+   },
+   {
+    "date": "2024-01-02",
+    "year": 2023,
+    "asset": "world",
+    "basiszins": 0.0255,
+    "per_unit": 2.4989999999999997,
+    "vorabpauschale_gross": 249.89999999999998,
+    "tax": 46.137787499999995
+   }
+  ],
+  "settlements": [
+   {
+    "date": "2021-01-04",
+    "year": 2021,
+    "kind": "vorab",
+    "tax": 0.9046624999999998
+   },
+   {
+    "date": "2024-01-02",
+    "year": 2024,
+    "kind": "vorab",
+    "tax": 46.137787499999995
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2020,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2021,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 4.8999999999999995,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 3.4299999999999993,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.9046624999999998,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2022,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2023,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2024,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 249.89999999999998,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 174.92999999999998,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 46.137787499999995,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "world": [
+     {
+      "shares": 100,
+      "cost_ps": 100.0,
+      "vorab_ps": 2.5479999999999996,
+      "bought": "2020-01-02"
+     }
+    ]
+   }
+  }
+ }
+}

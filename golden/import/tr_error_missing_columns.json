@@ -1,0 +1,11 @@
+{
+ "name": "tr_error_missing_columns",
+ "description": "No fee and currency columns",
+ "input": {
+  "format": "trade_republic",
+  "text": "\"datetime\",\"date\",\"account_type\",\"category\",\"type\",\"asset_class\",\"name\",\"symbol\",\"shares\",\"price\",\"amount\",\"tax\",\"original_amount\",\"original_currency\",\"fx_rate\",\"description\",\"transaction_id\",\"value_date\",\"counterparty_name\",\"counterparty_iban\",\"payment_reference\"\n\"2023-01-02T10:00:00.000Z\",\"2023-01-02\",\"DEFAULT\",\"CASH\",\"CUSTOMER_INBOUND\",\"\",\"\",\"\",\"\",\"\",\"20000.00\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"2023-01-03T10:00:00.000Z\",\"2023-01-03\",\"DEFAULT\",\"TRADING\",\"BUY\",\"FUND\",\"Core MSCI World USD (Acc)\",\"IE00B4L5Y983\",\"100\",\"70.0\",\"-7000.0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"2023-01-03T10:00:00.000Z\",\"2023-01-03\",\"DEFAULT\",\"TRADING\",\"BUY\",\"STOCK\",\"Netflix\",\"US64110L1061\",\"10\",\"300.0\",\"-3000.0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n"
+ },
+ "expected": {
+  "error": "not a Trade Republic transaction export"
+ }
+}

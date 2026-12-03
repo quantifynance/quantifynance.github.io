@@ -1,0 +1,58 @@
+{
+ "name": "generic_comma_required_only",
+ "description": "Generic CSV (comma) with only the required columns: name is the security",
+ "input": {
+  "format": "generic",
+  "text": "date,kind,security,shares,price\n2022-01-03,buy, BTC ,0.5,30000\n2022-02-01,sell,BTC,0.2,35000\n"
+ },
+ "expected": {
+  "transactions": [
+   {
+    "date": "2022-01-03",
+    "kind": "buy",
+    "security": "BTC",
+    "name": " BTC ",
+    "asset_class": "",
+    "shares": 0.5,
+    "price": 30000,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -15000.0
+   },
+   {
+    "date": "2022-02-01",
+    "kind": "sell",
+    "security": "BTC",
+    "name": "BTC",
+    "asset_class": "",
+    "shares": 0.2,
+    "price": 35000,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 7000.0
+   }
+  ],
+  "positions": [
+   {
+    "security": "BTC",
+    "name": "BTC",
+    "asset_class": "",
+    "shares": 0.3
+   }
+  ],
+  "securities": [
+   {
+    "security": "BTC",
+    "name": "BTC",
+    "asset_class": "",
+    "tax_type": "other",
+    "proxy": "",
+    "yahoo": "",
+    "note": "unknown: not simulated"
+   }
+  ],
+  "saved": "security,name,asset_class,tax_type,proxy,yahoo,note\nBTC,BTC,,other,,,unknown: not simulated\n"
+ }
+}

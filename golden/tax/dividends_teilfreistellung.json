@@ -1,0 +1,134 @@
+{
+ "name": "dividends_teilfreistellung",
+ "description": "distributions taxed when paid, scaled by 1 - TF; church tax 8% (lowers the base tax, \u00a7 32d)",
+ "input": {
+  "assets": [
+   {
+    "name": "world",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "mixed",
+    "teilfreistellung_rate": 0.15,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "bonds",
+    "teilfreistellung_rate": 0.0,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.08,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2023-03-15",
+    "amount": 800.0
+   },
+   {
+    "op": "dividend",
+    "asset": "bonds",
+    "date": "2023-04-15",
+    "amount": 300.0
+   },
+   {
+    "op": "dividend",
+    "asset": "mixed",
+    "date": "2023-06-15",
+    "amount": 400.0
+   },
+   {
+    "op": "dividend",
+    "asset": "world",
+    "date": "2023-09-15",
+    "amount": 500.0
+   },
+   {
+    "op": "allowance_room"
+   },
+   {
+    "op": "finish",
+    "date": "2023-12-29"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   55.63725490196078,
+   97.36519607843138,
+   0.0,
+   0.0
+  ],
+  "sale_events": [],
+  "vorab_events": [],
+  "settlements": [
+   {
+    "date": "2023-06-15",
+    "year": 2023,
+    "kind": "dividend",
+    "tax": 55.63725490196078
+   },
+   {
+    "date": "2023-09-15",
+    "year": 2023,
+    "kind": "dividend",
+    "tax": 97.36519607843138
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2023,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 1550.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 1550.0,
+    "allowance_used": 1000.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 153.00245098039215,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "world": [],
+    "mixed": [],
+    "bonds": []
+   }
+  }
+ }
+}

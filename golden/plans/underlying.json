@@ -1,0 +1,156 @@
+{
+ "name": "underlying",
+ "description": "1x index and leverage by the msci_<region>_<L>x pattern",
+ "input": {
+  "kind": "underlying",
+  "registry": {
+   "msci_world_1x": {
+    "asset_class": "equity",
+    "leverage": 1.0,
+    "cost_bps": 5.0,
+    "tax_type": {
+     "name": "equity_fund",
+     "teilfreistellung_rate": 0.3,
+     "vorab": true,
+     "private_sale": false,
+     "stock": false
+    }
+   },
+   "msci_world_2x": {
+    "asset_class": "equity",
+    "leverage": 2.0,
+    "cost_bps": 10.0,
+    "tax_type": {
+     "name": "equity_fund",
+     "teilfreistellung_rate": 0.3,
+     "vorab": true,
+     "private_sale": false,
+     "stock": false
+    }
+   },
+   "msci_world_2x_usd": {
+    "asset_class": "equity",
+    "leverage": 2.0,
+    "cost_bps": 10.0,
+    "tax_type": {
+     "name": "equity_fund",
+     "teilfreistellung_rate": 0.3,
+     "vorab": true,
+     "private_sale": false,
+     "stock": false
+    }
+   },
+   "msci_north_america_3x": {
+    "asset_class": "equity",
+    "leverage": 3.0,
+    "cost_bps": 15.0,
+    "tax_type": {
+     "name": "equity_fund",
+     "teilfreistellung_rate": 0.3,
+     "vorab": true,
+     "private_sale": false,
+     "stock": false
+    }
+   },
+   "msci_acwi_2x": {
+    "asset_class": "equity",
+    "leverage": 2.0,
+    "cost_bps": 10.0,
+    "tax_type": {
+     "name": "equity_fund",
+     "teilfreistellung_rate": 0.3,
+     "vorab": true,
+     "private_sale": false,
+     "stock": false
+    }
+   },
+   "etf_cl2": {
+    "asset_class": "equity",
+    "leverage": 2.0,
+    "cost_bps": 10.0,
+    "tax_type": {
+     "name": "equity_fund",
+     "teilfreistellung_rate": 0.3,
+     "vorab": true,
+     "private_sale": false,
+     "stock": false
+    }
+   },
+   "gold_eur": {
+    "asset_class": "gold",
+    "leverage": 1.0,
+    "cost_bps": 8.0,
+    "tax_type": {
+     "name": "gold_etc",
+     "teilfreistellung_rate": 0.0,
+     "vorab": false,
+     "private_sale": true,
+     "stock": false
+    }
+   },
+   "bund_10y_tr": {
+    "asset_class": "bond",
+    "leverage": 1.0,
+    "cost_bps": 5.0,
+    "tax_type": {
+     "name": "bond_fund",
+     "teilfreistellung_rate": 0.0,
+     "vorab": true,
+     "private_sale": false,
+     "stock": false
+    }
+   }
+  },
+  "keys": [
+   "msci_world_1x",
+   "msci_world_2x",
+   "msci_world_2x_usd",
+   "msci_north_america_3x",
+   "msci_acwi_2x",
+   "etf_cl2",
+   "gold_eur",
+   "bund_10y_tr",
+   "own:OWNCO"
+  ]
+ },
+ "expected": {
+  "underlying": [
+   [
+    null,
+    1.0
+   ],
+   [
+    "msci_world_1x",
+    2.0
+   ],
+   [
+    "msci_world_1x",
+    2.0
+   ],
+   [
+    "msci_north_america_1x",
+    3.0
+   ],
+   [
+    "msci_acwi_1x",
+    2.0
+   ],
+   [
+    null,
+    1.0
+   ],
+   [
+    null,
+    1.0
+   ],
+   [
+    null,
+    1.0
+   ],
+   [
+    null,
+    1.0
+   ]
+  ]
+ }
+}

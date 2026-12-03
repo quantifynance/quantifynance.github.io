@@ -1,0 +1,13 @@
+[package]
+name = "quantifynance-import"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Broker exports (Trade Republic, generic CSV) and the securities table of Quantifynance; text in, no file I/O."
+
+[dependencies]
+quantifynance-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

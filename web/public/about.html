@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Quantifynance</title>
+    <meta name="description" content="What Quantifynance is and is not: a strategy lab in your browser, not investment or tax advice." />
+    <style>
+      :root {
+        --bg: #0f1216;
+        --text: #e6e9ee;
+        --muted: #9aa3b0;
+        --line: #262c35;
+        --link: #7fb2ff;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #fbfbf9;
+          --text: #1c2027;
+          --muted: #5b6370;
+          --line: #dfe2e6;
+          --link: #1f5fbf;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 40px 16px 64px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        line-height: 1.25;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 1.05rem;
+        margin: 32px 0 6px;
+      }
+      p,
+      li {
+        color: var(--text);
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      a {
+        color: var(--link);
+      }
+      ul {
+        padding-left: 1.2rem;
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Back to the app</a></p>
+      <h1>What Quantifynance is, and what it is not</h1>
+      <p class="lead">A lab for testing your own investment strategies after tax, alone or with your own AI agent. It runs entirely in your browser.</p>
+
+      <h2>What it is</h2>
+      <ul>
+        <li>A calculator. You choose the prices, the rule, the money and the tax treatment; it computes what that rule would have done and how robust the result is.</li>
+        <li>A workbench your own agent (Claude Code, Codex or another) can drive through a local link, and a canvas where it, or you, lays out figures and notes.</li>
+        <li>German private-investor tax by default, or no tax, or a flat rate of your choice.</li>
+      </ul>
+
+      <h2>What it is not</h2>
+      <ul>
+        <li><strong>Not investment advice.</strong> It never recommends a security, a fund or a strategy for you, and it does not assess your situation. Every result is a model of the inputs you gave it.</li>
+        <li><strong>Not tax advice.</strong> The tax model simplifies the law and may be wrong for your case. Ask a tax adviser before you act on it.</li>
+        <li><strong>Not a forecast.</strong> Backtests and simulated futures describe the past and resampled versions of it. Markets can do things the data never showed.</li>
+        <li><strong>Not a data provider.</strong> Quantifynance ships no market data. You bring your own files, your agent loads them, or your browser fetches them from a provider under that provider's terms after you agree. Nobody checks the data for errors.</li>
+      </ul>
+
+      <h2>Your data</h2>
+      <p>
+        Prices, rules, plans, broker exports and canvases stay in your browser (its local storage, or a folder you pick) and never reach a server of ours. There is no account,
+        no tracking and no cookies. When you allow provider fetches, your browser contacts Binance Vision, Coinbase, the European Central Bank or the Federal Reserve Bank of New
+        York directly, and your IP address goes to them. The site itself is served by GitHub Pages, which logs visitors' IP addresses for security. Details are in the privacy notice below.
+      </p>
+
+      <h2>Your agent</h2>
+      <p>
+        The agent link connects this tab to a small relay on your own computer (127.0.0.1), started by your agent. Your agent sees what you let it see (the depot only when you
+        switch that on) and runs under your control and your agent provider's terms. You can stop it at any time.
+      </p>
+
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://christophgarritsen.com/#imprint">Imprint (Impressum)</a></li>
+        <li><a href="https://christophgarritsen.com/#privacy">Privacy notice (Datenschutzerklärung)</a></li>
+        <li>Non-commercial: no ads, no fees, no affiliate links.</li>
+      </ul>
+
+      <footer>© Quantifynance contributors. Licensed AGPL-3.0-only; source on <a href="https://github.com/quantifynance/quantifynance.github.io">GitHub</a>. Use at your own risk; no warranty of any kind.</footer>
+    </main>
+  </body>
+</html>

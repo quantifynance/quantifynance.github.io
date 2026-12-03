@@ -1,0 +1,11 @@
+{
+ "name": "generic_error_sell_without_shares",
+ "description": "A sale of 0 shares",
+ "input": {
+  "format": "generic",
+  "text": "date,kind,security,shares,price\n2022-01-03,sell,BTC,0,1\n"
+ },
+ "expected": {
+  "error": "buy/sell rows without shares"
+ }
+}

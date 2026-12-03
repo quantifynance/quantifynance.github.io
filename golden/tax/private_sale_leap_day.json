@@ -1,0 +1,189 @@
+{
+ "name": "private_sale_leap_day",
+ "description": "bought 29 Feb 2024: sold 2025-02-28 (taxable, still within a year) vs 2025-03-01 (tax-free); same-day buy 2024-03-01 sold 2025-03-01 (taxable)",
+ "input": {
+  "assets": [
+   {
+    "name": "gold",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   },
+   {
+    "name": "btc",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   }
+  ],
+  "basiszins": {
+   "2018": 0.0087,
+   "2019": 0.0052,
+   "2020": 0.0007,
+   "2021": -0.0045,
+   "2022": -0.0005,
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.4431,
+  "policy": {
+   "abgeltungsteuer_rate": 0.25,
+   "soli_rate_on_tax": 0.055,
+   "kirchensteuer_rate": 0.0,
+   "vorabpauschale_factor": 0.7
+  },
+  "events": [
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2024-02-29",
+    "shares": 10,
+    "price": 100.0,
+    "fee": 0.0
+   },
+   {
+    "op": "buy",
+    "asset": "gold",
+    "date": "2024-02-29",
+    "shares": 10,
+    "price": 100.0,
+    "fee": 0.0
+   },
+   {
+    "op": "buy",
+    "asset": "btc",
+    "date": "2024-03-01",
+    "shares": 1,
+    "price": 5000.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2025-02-28",
+    "shares": 10,
+    "price": 300.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "gold",
+    "date": "2025-03-01",
+    "shares": 10,
+    "price": 300.0,
+    "fee": 0.0
+   },
+   {
+    "op": "sell",
+    "asset": "btc",
+    "date": "2025-03-01",
+    "shares": 1,
+    "price": 5500.0,
+    "fee": 0.0
+   },
+   {
+    "op": "finish",
+    "date": "2025-12-30"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1107.75
+  ],
+  "sale_events": [
+   {
+    "date": "2025-02-28",
+    "year": 2025,
+    "asset": "gold",
+    "shares": 10,
+    "price": 300.0,
+    "realized_gain": 2000.0,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2025-03-01",
+    "year": 2025,
+    "asset": "gold",
+    "shares": 10,
+    "price": 300.0,
+    "realized_gain": 2000.0,
+    "tax_free_gain": 2000.0,
+    "tax": 0.0
+   },
+   {
+    "date": "2025-03-01",
+    "year": 2025,
+    "asset": "btc",
+    "shares": 1,
+    "price": 5500.0,
+    "realized_gain": 500.0,
+    "tax_free_gain": 0.0,
+    "tax": 0.0
+   }
+  ],
+  "vorab_events": [],
+  "settlements": [
+   {
+    "date": "2025-12-30",
+    "year": 2025,
+    "kind": "private_sale",
+    "tax": 1107.75
+   }
+  ],
+  "year_summaries": [
+   {
+    "year": 2024,
+    "trade_count": 0,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 0.0,
+    "private_sale_tax": 0.0
+   },
+   {
+    "year": 2025,
+    "trade_count": 3,
+    "net_realized_gain": 0.0,
+    "stock_gain": 0.0,
+    "dividends_taxable": 0.0,
+    "vorabpauschale": 0.0,
+    "interest": 0.0,
+    "loss_carryforward_start": 0.0,
+    "taxable_income": 0.0,
+    "allowance_used": 0.0,
+    "loss_carryforward_end": 0.0,
+    "tax": 0.0,
+    "private_sale_gain": 2500.0,
+    "private_sale_tax": 1107.75
+   }
+  ],
+  "final": {
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "lots": {
+    "gold": [],
+    "btc": []
+   }
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "name": "stale_prices_2023",
+ "description": "The same at 2023-12-29 (year-end mark with quotes from June)",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-01-02",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 10,
+    "price": 50,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -500.0
+   },
+   {
+    "date": "2023-01-02",
+    "kind": "buy",
+    "security": "DE0000000101",
+    "name": "Delisted Europe",
+    "asset_class": "FUND",
+    "shares": 10,
+    "price": 50,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -500.0
+   },
+   {
+    "date": "2023-01-02",
+    "kind": "buy",
+    "security": "DE0000000102",
+    "name": "Old Europe",
+    "asset_class": "FUND",
+    "shares": 10,
+    "price": 50,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -500.0
+   },
+   {
+    "date": "2024-05-02",
+    "kind": "buy",
+    "security": "DE0000000102",
+    "name": "Old Europe",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 40,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -40.0
+   },
+   {
+    "date": "2024-06-14",
+    "kind": "buy",
+    "security": "DE0000000103",
+    "name": "New Europe",
+    "asset_class": "FUND",
+    "shares": 5,
+    "price": 20,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -100.0
+   }
+  ],
+  "assets": [
+   {
+    "name": "DE0000000101",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "DE0000000102",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "DE0000000103",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   },
+   {
+    "name": "IE00B4L5Y983",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "prices": {
+   "IE00B4L5Y983": [
+    [
+     "2023-06-01",
+     60.0
+    ],
+    [
+     "2024-06-28",
+     70.0
+    ]
+   ],
+   "DE0000000101": [
+    [
+     "2023-06-01",
+     80.0
+    ]
+   ],
+   "DE0000000102": [
+    [
+     "2023-06-01",
+     80.0
+    ]
+   ]
+  },
+  "basiszins": {
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "as_of": "2023-12-29",
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "as_of": "2023-12-29",
+  "cash": -1500.0,
+  "lots": [
+   {
+    "security": "DE0000000101",
+    "bought": "2023-01-02",
+    "shares": 10,
+    "cost_ps": 50.0,
+    "vorab_ps": 0.0,
+    "price": 80.0,
+    "value": 800.0,
+    "taxable_gain": 300.0,
+    "tax_free_from": null
+   },
+   {
+    "security": "DE0000000102",
+    "bought": "2023-01-02",
+    "shares": 10,
+    "cost_ps": 50.0,
+    "vorab_ps": 0.0,
+    "price": 80.0,
+    "value": 800.0,
+    "taxable_gain": 300.0,
+    "tax_free_from": null
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "bought": "2023-01-02",
+    "shares": 10,
+    "cost_ps": 50.0,
+    "vorab_ps": 0.0,
+    "price": 60.0,
+    "value": 600.0,
+    "taxable_gain": 100.0,
+    "tax_free_from": null
+   }
+  ],
+  "positions": [
+   {
+    "security": "DE0000000101",
+    "shares": 10,
+    "price": 80.0,
+    "value": 800.0,
+    "cost": 500.0,
+    "taxable_gain": 300.0,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.36363636363636365
+   },
+   {
+    "security": "DE0000000102",
+    "shares": 10,
+    "price": 80.0,
+    "value": 800.0,
+    "cost": 500.0,
+    "taxable_gain": 300.0,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.36363636363636365
+   },
+   {
+    "security": "IE00B4L5Y983",
+    "shares": 10,
+    "price": 60.0,
+    "value": 600.0,
+    "cost": 500.0,
+    "taxable_gain": 100.0,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.2727272727272727
+   }
+  ],
+  "tax_check": [
+   {
+    "year": 2023,
+    "broker": 0.0,
+    "ledger": 0.0,
+    "difference": 0.0
+   }
+  ],
+  "prices_now": {
+   "IE00B4L5Y983": 60.0,
+   "DE0000000101": 80.0,
+   "DE0000000102": 80.0
+  },
+  "ledger": {
+   "year": 2023,
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "sale_events": [],
+   "vorab_events": [],
+   "settlements": [],
+   "year_summaries": []
+  }
+ }
+}

@@ -1,0 +1,357 @@
+{
+ "name": "private_sales",
+ "description": "Gold ETC and crypto: sales inside one year (taxed, above the Freigrenze) and after (tax-free), FIFO across both; open lots inside and after a year, one bought on 29 February (tax-free from 1 March)",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-02-01",
+    "kind": "buy",
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "shares": 100.0,
+    "price": 50.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -5001.0
+   },
+   {
+    "date": "2023-02-01",
+    "kind": "buy",
+    "security": "ETH",
+    "name": "Ethereum",
+    "asset_class": "CRYPTO",
+    "shares": 2.0,
+    "price": 1500.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2024-01-15",
+    "kind": "sell",
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "shares": 40.0,
+    "price": 80.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 3199.0
+   },
+   {
+    "date": "2024-02-29",
+    "kind": "buy",
+    "security": "ETH",
+    "name": "Ethereum",
+    "asset_class": "CRYPTO",
+    "shares": 1.0,
+    "price": 3000.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2024-02-29",
+    "kind": "buy",
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "shares": 50.0,
+    "price": 60.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2024-03-01",
+    "kind": "sell",
+    "security": "ETH",
+    "name": "Ethereum",
+    "asset_class": "CRYPTO",
+    "shares": 1.0,
+    "price": 3200.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 3199.0
+   },
+   {
+    "date": "2024-06-03",
+    "kind": "sell",
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "shares": 30.0,
+    "price": 64.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 1919.0
+   },
+   {
+    "date": "2024-07-01",
+    "kind": "sell",
+    "security": "ETH",
+    "name": "Ethereum",
+    "asset_class": "CRYPTO",
+    "shares": 1.5,
+    "price": 3400.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 5099.0
+   },
+   {
+    "date": "2024-09-02",
+    "kind": "buy",
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "shares": 10.0,
+    "price": 65.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -650.0
+   },
+   {
+    "date": "2024-10-01",
+    "kind": "interest",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 30.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 30.0
+   }
+  ],
+  "assets": [
+   {
+    "name": "DE000A0S9GB0",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   },
+   {
+    "name": "ETH",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": true,
+    "stock": false
+   }
+  ],
+  "prices": {
+   "DE000A0S9GB0": [
+    [
+     "2025-02-27",
+     90.0
+    ]
+   ],
+   "ETH": [
+    [
+     "2025-02-28",
+     2500.0
+    ]
+   ]
+  },
+  "basiszins": {
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "as_of": "2025-02-28",
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "as_of": "2025-02-28",
+  "cash": -1208.0,
+  "lots": [
+   {
+    "security": "DE000A0S9GB0",
+    "bought": "2023-02-01",
+    "shares": 30.0,
+    "cost_ps": 50.01,
+    "vorab_ps": 0.0,
+    "price": 90.0,
+    "value": 2700.0,
+    "taxable_gain": 1199.7,
+    "tax_free_from": "2024-02-02"
+   },
+   {
+    "security": "DE000A0S9GB0",
+    "bought": "2024-02-29",
+    "shares": 50.0,
+    "cost_ps": 60.02,
+    "vorab_ps": 0.0,
+    "price": 90.0,
+    "value": 4500.0,
+    "taxable_gain": 1498.9999999999998,
+    "tax_free_from": "2025-03-01"
+   },
+   {
+    "security": "DE000A0S9GB0",
+    "bought": "2024-09-02",
+    "shares": 10.0,
+    "cost_ps": 65.0,
+    "vorab_ps": 0.0,
+    "price": 90.0,
+    "value": 900.0,
+    "taxable_gain": 250.0,
+    "tax_free_from": "2025-09-03"
+   },
+   {
+    "security": "ETH",
+    "bought": "2024-02-29",
+    "shares": 0.5,
+    "cost_ps": 3001.0,
+    "vorab_ps": 0.0,
+    "price": 2500.0,
+    "value": 1250.0,
+    "taxable_gain": -250.5,
+    "tax_free_from": "2025-03-01"
+   }
+  ],
+  "positions": [
+   {
+    "security": "DE000A0S9GB0",
+    "shares": 90.0,
+    "price": 90.0,
+    "value": 8100.0,
+    "cost": 5151.3,
+    "taxable_gain": 2948.7,
+    "tax_if_sold_now": 774.9818999999998,
+    "weight": 0.8663101604278075
+   },
+   {
+    "security": "ETH",
+    "shares": 0.5,
+    "price": 2500.0,
+    "value": 1250.0,
+    "cost": 1500.5,
+    "taxable_gain": -250.5,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.13368983957219252
+   }
+  ],
+  "tax_check": [
+   {
+    "year": 2023,
+    "broker": 0.0,
+    "ledger": 0.0,
+    "difference": 0.0
+   },
+   {
+    "year": 2024,
+    "broker": 0.0,
+    "ledger": 0.0,
+    "difference": 0.0
+   }
+  ],
+  "prices_now": {
+   "DE000A0S9GB0": 90.0,
+   "ETH": 2500.0
+  },
+  "ledger": {
+   "year": 2025,
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "sale_events": [
+    {
+     "date": "2024-01-15",
+     "year": 2024,
+     "asset": "DE000A0S9GB0",
+     "shares": 40.0,
+     "price": 80.0,
+     "realized_gain": 1198.6000000000001,
+     "tax_free_gain": 0.0,
+     "tax": 0.0
+    },
+    {
+     "date": "2024-03-01",
+     "year": 2024,
+     "asset": "ETH",
+     "shares": 1.0,
+     "price": 3200.0,
+     "realized_gain": 1698.5,
+     "tax_free_gain": 1698.5,
+     "tax": 0.0
+    },
+    {
+     "date": "2024-06-03",
+     "year": 2024,
+     "asset": "DE000A0S9GB0",
+     "shares": 30.0,
+     "price": 64.0,
+     "realized_gain": 418.70000000000005,
+     "tax_free_gain": 418.70000000000005,
+     "tax": 0.0
+    },
+    {
+     "date": "2024-07-01",
+     "year": 2024,
+     "asset": "ETH",
+     "shares": 1.5,
+     "price": 3400.0,
+     "realized_gain": 2098.0,
+     "tax_free_gain": 1898.8333333333333,
+     "tax": 0.0
+    }
+   ],
+   "vorab_events": [],
+   "settlements": [
+    {
+     "date": "2025-01-01",
+     "year": 2024,
+     "kind": "private_sale",
+     "tax": 619.35041
+    }
+   ],
+   "year_summaries": [
+    {
+     "year": 2023,
+     "trade_count": 0,
+     "net_realized_gain": 0.0,
+     "stock_gain": 0.0,
+     "dividends_taxable": 0.0,
+     "vorabpauschale": 0.0,
+     "interest": 0.0,
+     "loss_carryforward_start": 0.0,
+     "taxable_income": 0.0,
+     "allowance_used": 0.0,
+     "loss_carryforward_end": 0.0,
+     "tax": 0.0,
+     "private_sale_gain": 0.0,
+     "private_sale_tax": 0.0
+    },
+    {
+     "year": 2024,
+     "trade_count": 4,
+     "net_realized_gain": 0.0,
+     "stock_gain": 0.0,
+     "dividends_taxable": 0.0,
+     "vorabpauschale": 0.0,
+     "interest": 30.0,
+     "loss_carryforward_start": 0.0,
+     "taxable_income": 30.0,
+     "allowance_used": 30.0,
+     "loss_carryforward_end": 0.0,
+     "tax": 0.0,
+     "private_sale_gain": 1397.7666666666669,
+     "private_sale_tax": 619.35041
+    }
+   ]
+  }
+ }
+}

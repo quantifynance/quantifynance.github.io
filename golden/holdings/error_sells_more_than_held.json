@@ -1,0 +1,55 @@
+{
+ "name": "error_sells_more_than_held",
+ "description": "A sale of more shares than held",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-01-02",
+    "kind": "buy",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 10.0,
+    "price": 50,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -500.0
+   },
+   {
+    "date": "2023-02-01",
+    "kind": "sell",
+    "security": "IE00B4L5Y983",
+    "name": "MSCI World",
+    "asset_class": "FUND",
+    "shares": 10.5,
+    "price": 55,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 577.5
+   }
+  ],
+  "assets": [
+   {
+    "name": "IE00B4L5Y983",
+    "teilfreistellung_rate": 0.3,
+    "vorab": true,
+    "private_sale": false,
+    "stock": false
+   }
+  ],
+  "prices": {},
+  "basiszins": {
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "as_of": "2024-12-31",
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "error": "but holds"
+ }
+}

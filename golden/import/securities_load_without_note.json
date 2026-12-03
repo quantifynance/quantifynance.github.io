@@ -1,0 +1,22 @@
+{
+ "name": "securities_load_without_note",
+ "description": "A securities table without the note column, a quoted name",
+ "input": {
+  "format": "securities",
+  "text": "security,name,asset_class,tax_type,proxy,yahoo\nBTC,\"Bit, coin\",CRYPTO,crypto,own,\n"
+ },
+ "expected": {
+  "securities": [
+   {
+    "security": "BTC",
+    "name": "Bit, coin",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "own",
+    "yahoo": "",
+    "note": ""
+   }
+  ],
+  "saved": "security,name,asset_class,tax_type,proxy,yahoo,note\nBTC,\"Bit, coin\",CRYPTO,crypto,own,,\n"
+ }
+}

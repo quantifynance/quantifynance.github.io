@@ -1,0 +1,55 @@
+{
+ "name": "error_reverse_split_leaves_nothing",
+ "description": "A reverse split that removes all shares",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-01-02",
+    "kind": "buy",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 50.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -500.0
+   },
+   {
+    "date": "2023-02-01",
+    "kind": "split",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": -10,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 0.0
+   }
+  ],
+  "assets": [
+   {
+    "name": "US0000000001",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": false,
+    "stock": true
+   }
+  ],
+  "prices": {},
+  "basiszins": {
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "as_of": "2024-12-31",
+  "allowance": 1000.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "error": "leaves"
+ }
+}

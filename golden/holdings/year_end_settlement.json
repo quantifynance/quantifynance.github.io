@@ -1,0 +1,114 @@
+{
+ "name": "year_end_settlement",
+ "description": "Interest in December is settled in its own tax year; allowance 0",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-11-01",
+    "kind": "cash",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 1000.0
+   },
+   {
+    "date": "2023-12-01",
+    "kind": "interest",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 100.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 100.0
+   },
+   {
+    "date": "2024-03-01",
+    "kind": "interest",
+    "security": "",
+    "name": "",
+    "asset_class": "",
+    "shares": 0.0,
+    "price": 0.0,
+    "gross": 10.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 10.0
+   }
+  ],
+  "assets": [],
+  "prices": {},
+  "basiszins": {},
+  "as_of": "2024-06-28",
+  "allowance": 0.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "as_of": "2024-06-28",
+  "cash": 1110.0,
+  "lots": [],
+  "positions": [],
+  "tax_check": [
+   {
+    "year": 2023,
+    "broker": 0.0,
+    "ledger": 26.375,
+    "difference": 26.375
+   },
+   {
+    "year": 2024,
+    "broker": 0.0,
+    "ledger": 2.6375,
+    "difference": 2.6375
+   }
+  ],
+  "prices_now": {},
+  "ledger": {
+   "year": 2024,
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "sale_events": [],
+   "vorab_events": [],
+   "settlements": [
+    {
+     "date": "2024-01-01",
+     "year": 2023,
+     "kind": "interest",
+     "tax": 26.375
+    },
+    {
+     "date": "2024-06-28",
+     "year": 2024,
+     "kind": "interest",
+     "tax": 2.6375
+    }
+   ],
+   "year_summaries": [
+    {
+     "year": 2023,
+     "trade_count": 0,
+     "net_realized_gain": 0.0,
+     "stock_gain": 0.0,
+     "dividends_taxable": 0.0,
+     "vorabpauschale": 0.0,
+     "interest": 100.0,
+     "loss_carryforward_start": 0.0,
+     "taxable_income": 100.0,
+     "allowance_used": 0.0,
+     "loss_carryforward_end": 0.0,
+     "tax": 26.375,
+     "private_sale_gain": 0.0,
+     "private_sale_tax": 0.0
+    }
+   ]
+  }
+ }
+}

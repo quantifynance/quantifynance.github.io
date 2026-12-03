@@ -1,0 +1,202 @@
+{
+ "name": "summarise_no_benchmark",
+ "description": "percentiles, CAGR on start + mean paid in, vs benchmark",
+ "input": {
+  "kind": "summarise",
+  "rows": [
+   {
+    "path": 0,
+    "plan": "keep",
+    "liquidation_value": 86851.93337148995,
+    "paid_in": 0.0,
+    "tax_paid": 4006.3723260319844,
+    "n_trades": 7,
+    "n_rebalances": 0,
+    "max_drawdown": -0.25375671262252875
+   },
+   {
+    "path": 1,
+    "plan": "keep",
+    "liquidation_value": 87530.29137923193,
+    "paid_in": 0.0,
+    "tax_paid": 2395.25649070417,
+    "n_trades": 12,
+    "n_rebalances": 0,
+    "max_drawdown": -0.10590862012297751
+   },
+   {
+    "path": 2,
+    "plan": "keep",
+    "liquidation_value": 138766.17211273717,
+    "paid_in": 0.0,
+    "tax_paid": 1956.1409524783103,
+    "n_trades": 3,
+    "n_rebalances": 0,
+    "max_drawdown": -0.23085906391747732
+   },
+   {
+    "path": 3,
+    "plan": "keep",
+    "liquidation_value": 114450.24163313422,
+    "paid_in": 12000.0,
+    "tax_paid": 3689.188936460801,
+    "n_trades": 17,
+    "n_rebalances": 0,
+    "max_drawdown": -0.38469353919263455
+   },
+   {
+    "path": 4,
+    "plan": "keep",
+    "liquidation_value": 102736.09309990332,
+    "paid_in": 0.0,
+    "tax_paid": 3481.079983350777,
+    "n_trades": 19,
+    "n_rebalances": 0,
+    "max_drawdown": -0.1524522621543705
+   },
+   {
+    "path": 0,
+    "plan": "a",
+    "liquidation_value": 80119.20668070689,
+    "paid_in": 0.0,
+    "tax_paid": 1492.0061150843783,
+    "n_trades": 29,
+    "n_rebalances": 0,
+    "max_drawdown": -0.1598951007120179
+   },
+   {
+    "path": 1,
+    "plan": "a",
+    "liquidation_value": 151336.88563561256,
+    "paid_in": 12000.0,
+    "tax_paid": 2356.548325909157,
+    "n_trades": 17,
+    "n_rebalances": 0,
+    "max_drawdown": -0.32064695337708576
+   },
+   {
+    "path": 2,
+    "plan": "a",
+    "liquidation_value": 82427.68061299769,
+    "paid_in": 0.0,
+    "tax_paid": 1871.219167392354,
+    "n_trades": 21,
+    "n_rebalances": 0,
+    "max_drawdown": -0.08179844972649025
+   },
+   {
+    "path": 3,
+    "plan": "a",
+    "liquidation_value": 132840.0053942316,
+    "paid_in": 12000.0,
+    "tax_paid": 1035.9558404050063,
+    "n_trades": 27,
+    "n_rebalances": 0,
+    "max_drawdown": -0.27053156992487004
+   },
+   {
+    "path": 4,
+    "plan": "a",
+    "liquidation_value": 103853.04725259398,
+    "paid_in": 0.0,
+    "tax_paid": 3610.8240407105873,
+    "n_trades": 22,
+    "n_rebalances": 0,
+    "max_drawdown": -0.1265503985990816
+   },
+   {
+    "path": 0,
+    "plan": "b",
+    "liquidation_value": 146390.94994194497,
+    "paid_in": 12000.0,
+    "tax_paid": 3413.994539301751,
+    "n_trades": 19,
+    "n_rebalances": 0,
+    "max_drawdown": -0.3370265125596873
+   },
+   {
+    "path": 1,
+    "plan": "b",
+    "liquidation_value": 114285.83234387696,
+    "paid_in": 12000.0,
+    "tax_paid": 4392.400923331269,
+    "n_trades": 22,
+    "n_rebalances": 0,
+    "max_drawdown": -0.08581197267272604
+   },
+   {
+    "path": 2,
+    "plan": "b",
+    "liquidation_value": 147981.4669972923,
+    "paid_in": 12000.0,
+    "tax_paid": 2398.4196175613747,
+    "n_trades": 11,
+    "n_rebalances": 0,
+    "max_drawdown": -0.10121709941536948
+   },
+   {
+    "path": 3,
+    "plan": "b",
+    "liquidation_value": 135874.10759576748,
+    "paid_in": 12000.0,
+    "tax_paid": 4355.695748967945,
+    "n_trades": 8,
+    "n_rebalances": 0,
+    "max_drawdown": -0.146381031931827
+   },
+   {
+    "path": 4,
+    "plan": "b",
+    "liquidation_value": 124944.77749847119,
+    "paid_in": 0.0,
+    "tax_paid": 3064.547459512196,
+    "n_trades": 11,
+    "n_rebalances": 0,
+    "max_drawdown": -0.11882373392024331
+   }
+  ],
+  "start_value": 100000.0,
+  "years": 5,
+  "benchmark": "none"
+ },
+ "expected": {
+  "summary": [
+   {
+    "plan": "a",
+    "wealth_p5": 80580.90146716505,
+    "wealth_p50": 103853.04725259398,
+    "wealth_p95": 147637.50958733636,
+    "cagr_p50": -0.0018137290356043945,
+    "max_dd_p50": -0.1598951007120179,
+    "max_dd_p5": -0.3106238766866426,
+    "tax_paid_p50": 1871.219167392354,
+    "trades_p50": 22.0,
+    "vs_benchmark": null
+   },
+   {
+    "plan": "b",
+    "wealth_p5": 116417.62137479581,
+    "wealth_p50": 135874.10759576748,
+    "wealth_p95": 147663.36358622284,
+    "cagr_p50": 0.04391522140746251,
+    "max_dd_p50": -0.11882373392024331,
+    "max_dd_p5": -0.2988974164341152,
+    "tax_paid_p50": 3413.994539301751,
+    "trades_p50": 11.0,
+    "vs_benchmark": null
+   },
+   {
+    "plan": "keep",
+    "wealth_p5": 86987.60497303835,
+    "wealth_p50": 102736.09309990332,
+    "wealth_p95": 133902.98601681658,
+    "cagr_p50": 0.0006555717234988379,
+    "max_dd_p50": -0.23085906391747732,
+    "max_dd_p5": -0.3585061738786134,
+    "tax_paid_p50": 3481.079983350777,
+    "trades_p50": 12.0,
+    "vs_benchmark": null
+   }
+  ]
+ }
+}

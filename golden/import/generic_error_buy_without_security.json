@@ -1,0 +1,11 @@
+{
+ "name": "generic_error_buy_without_security",
+ "description": "A buy with no security",
+ "input": {
+  "format": "generic",
+  "text": "date,kind,security,shares,price\n2022-01-03,buy,,1,1\n"
+ },
+ "expected": {
+  "error": "buy/sell rows without a security"
+ }
+}

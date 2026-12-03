@@ -1,0 +1,752 @@
+{
+ "name": "securities_guess",
+ "description": "guess_securities over every branch: known ISINs, crypto (BTC, ETH, altcoin), stocks by ISIN country, a bond, gold, money market, bond fund, each region incl. 'EM', leveraged, unknown fund, other classes",
+ "input": {
+  "format": "generic",
+  "text": "date,kind,security,name,asset_class,shares,price\n2024-01-02,buy,DE000A0S9GB0,\"Xetra-Gold\",FUND,1,10\n2024-01-02,buy,FR0010755611,\"Amundi MSCI USA Daily 2x\",FUND,1,10\n2024-01-02,buy,IE00BK5BQT80,\"FTSE All-World\",FUND,1,10\n2024-01-02,buy,BTC,\"Bitcoin\",CRYPTO,1,10\n2024-01-02,buy,ETH,\"Ethereum\",crypto,1,10\n2024-01-02,buy,SOL,\"Solana\",CRYPTO,1,10\n2024-01-02,buy,US0000000001,\"Some US Corp\",STOCK,1,10\n2024-01-02,buy,DE0000000002,\"Some German AG\",STOCK,1,10\n2024-01-02,buy,JP0000000003,\"Some Japan KK\",STOCK,1,10\n2024-01-02,buy,KYG000000004,\"Some Cayman Holding\",STOCK,1,10\n2024-01-02,buy,XS0000000005,\"Some Supranational\",STOCK,1,10\n2024-01-02,buy,DE0001102333,\"Bundesanleihe 2024\",BOND,1,10\n2024-01-02,buy,IE0000000006,\"Physical Gold ETC Fund\",FUND,1,10\n2024-01-02,buy,LU0000000007,\"Euro Overnight Rate Swap\",FUND,1,10\n2024-01-02,buy,LU0000000008,\"Euro Government Bond 1-3\",FUND,1,10\n2024-01-02,buy,IE0000000009,\"Core MSCI EM IMI\",FUND,1,10\n2024-01-02,buy,IE0000000010,\"MSCI China\",ETF,1,10\n2024-01-02,buy,IE0000000011,\"Core EURO STOXX 50\",FUND,1,10\n2024-01-02,buy,IE0000000012,\"MSCI Japan\",FUND,1,10\n2024-01-02,buy,IE0000000013,\"Core S&P 500\",FUND,1,10\n2024-01-02,buy,IE0000000014,\"Nasdaq-100 2x Leveraged\",FUND,1,10\n2024-01-02,buy,IE0000000015,\"MSCI ACWI\",FUND,1,10\n2024-01-02,buy,IE0000000016,\"LevDAX x2 Daily 2\",FUND,1,10\n2024-01-02,buy,IE0000000017,\"Clean Energy\",FUND,1,10\n2024-01-02,buy,DE000KO00001,\"Knock-out Call\",DERIVATIVE,1,10\n2024-01-02,buy,XX0000000018,\"Unknown\",,1,10\n2024-02-01,sell,ETH,\"Ether, renamed\",CRYPTO,1,12\n"
+ },
+ "expected": {
+  "transactions": [
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "FR0010755611",
+    "name": "Amundi MSCI USA Daily 2x",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE00BK5BQT80",
+    "name": "FTSE All-World",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "ETH",
+    "name": "Ethereum",
+    "asset_class": "CRYPTO",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "SOL",
+    "name": "Solana",
+    "asset_class": "CRYPTO",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "JP0000000003",
+    "name": "Some Japan KK",
+    "asset_class": "STOCK",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "KYG000000004",
+    "name": "Some Cayman Holding",
+    "asset_class": "STOCK",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "XS0000000005",
+    "name": "Some Supranational",
+    "asset_class": "STOCK",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "DE0001102333",
+    "name": "Bundesanleihe 2024",
+    "asset_class": "BOND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000006",
+    "name": "Physical Gold ETC Fund",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "LU0000000007",
+    "name": "Euro Overnight Rate Swap",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "LU0000000008",
+    "name": "Euro Government Bond 1-3",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000009",
+    "name": "Core MSCI EM IMI",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000010",
+    "name": "MSCI China",
+    "asset_class": "ETF",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000011",
+    "name": "Core EURO STOXX 50",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000012",
+    "name": "MSCI Japan",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000013",
+    "name": "Core S&P 500",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000014",
+    "name": "Nasdaq-100 2x Leveraged",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000015",
+    "name": "MSCI ACWI",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000016",
+    "name": "LevDAX x2 Daily 2",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "IE0000000017",
+    "name": "Clean Energy",
+    "asset_class": "FUND",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "DE000KO00001",
+    "name": "Knock-out Call",
+    "asset_class": "DERIVATIVE",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-01-02",
+    "kind": "buy",
+    "security": "XX0000000018",
+    "name": "Unknown",
+    "asset_class": "",
+    "shares": 1,
+    "price": 10,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -10.0
+   },
+   {
+    "date": "2024-02-01",
+    "kind": "sell",
+    "security": "ETH",
+    "name": "Ether, renamed",
+    "asset_class": "CRYPTO",
+    "shares": 1,
+    "price": 12,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 12.0
+   }
+  ],
+  "positions": [
+   {
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "shares": 1.0
+   },
+   {
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 1.0
+   },
+   {
+    "security": "DE0001102333",
+    "name": "Bundesanleihe 2024",
+    "asset_class": "BOND",
+    "shares": 1.0
+   },
+   {
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "DE000KO00001",
+    "name": "Knock-out Call",
+    "asset_class": "DERIVATIVE",
+    "shares": 1.0
+   },
+   {
+    "security": "FR0010755611",
+    "name": "Amundi MSCI USA Daily 2x",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000006",
+    "name": "Physical Gold ETC Fund",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000009",
+    "name": "Core MSCI EM IMI",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000010",
+    "name": "MSCI China",
+    "asset_class": "ETF",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000011",
+    "name": "Core EURO STOXX 50",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000012",
+    "name": "MSCI Japan",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000013",
+    "name": "Core S&P 500",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000014",
+    "name": "Nasdaq-100 2x Leveraged",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000015",
+    "name": "MSCI ACWI",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000016",
+    "name": "LevDAX x2 Daily 2",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE0000000017",
+    "name": "Clean Energy",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "IE00BK5BQT80",
+    "name": "FTSE All-World",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "JP0000000003",
+    "name": "Some Japan KK",
+    "asset_class": "STOCK",
+    "shares": 1.0
+   },
+   {
+    "security": "KYG000000004",
+    "name": "Some Cayman Holding",
+    "asset_class": "STOCK",
+    "shares": 1.0
+   },
+   {
+    "security": "LU0000000007",
+    "name": "Euro Overnight Rate Swap",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "LU0000000008",
+    "name": "Euro Government Bond 1-3",
+    "asset_class": "FUND",
+    "shares": 1.0
+   },
+   {
+    "security": "SOL",
+    "name": "Solana",
+    "asset_class": "CRYPTO",
+    "shares": 1.0
+   },
+   {
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 1.0
+   },
+   {
+    "security": "XS0000000005",
+    "name": "Some Supranational",
+    "asset_class": "STOCK",
+    "shares": 1.0
+   },
+   {
+    "security": "XX0000000018",
+    "name": "Unknown",
+    "asset_class": "",
+    "shares": 1.0
+   }
+  ],
+  "securities": [
+   {
+    "security": "BTC",
+    "name": "Bitcoin",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "btc_eur",
+    "yahoo": "BTC-EUR",
+    "note": ""
+   },
+   {
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "tax_type": "stock",
+    "proxy": "msci_europe_1x",
+    "yahoo": "",
+    "note": "single share modelled by msci_europe_1x: understates its own risk (or proxy=own)"
+   },
+   {
+    "security": "DE0001102333",
+    "name": "Bundesanleihe 2024",
+    "asset_class": "BOND",
+    "tax_type": "other",
+    "proxy": "bund_2y_tr",
+    "yahoo": "",
+    "note": "single bond modelled by 2y Bund"
+   },
+   {
+    "security": "DE000A0S9GB0",
+    "name": "Xetra-Gold",
+    "asset_class": "FUND",
+    "tax_type": "gold_etc",
+    "proxy": "gold_eur",
+    "yahoo": "4GLD.DE",
+    "note": "known ISIN"
+   },
+   {
+    "security": "DE000KO00001",
+    "name": "Knock-out Call",
+    "asset_class": "DERIVATIVE",
+    "tax_type": "other",
+    "proxy": "",
+    "yahoo": "",
+    "note": "DERIVATIVE: not simulated"
+   },
+   {
+    "security": "ETH",
+    "name": "Ether, renamed",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "eth_eur",
+    "yahoo": "ETH-EUR",
+    "note": ""
+   },
+   {
+    "security": "FR0010755611",
+    "name": "Amundi MSCI USA Daily 2x",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_north_america_2x",
+    "yahoo": "CL2.PA",
+    "note": "known ISIN"
+   },
+   {
+    "security": "IE0000000006",
+    "name": "Physical Gold ETC Fund",
+    "asset_class": "FUND",
+    "tax_type": "gold_etc",
+    "proxy": "gold_eur",
+    "yahoo": "",
+    "note": "gold: physical ETC assumed; a gold *fund* is 'other'"
+   },
+   {
+    "security": "IE0000000009",
+    "name": "Core MSCI EM IMI",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_emerging_1x",
+    "yahoo": "",
+    "note": "region from the name"
+   },
+   {
+    "security": "IE0000000010",
+    "name": "MSCI China",
+    "asset_class": "ETF",
+    "tax_type": "equity_fund",
+    "proxy": "msci_emerging_1x",
+    "yahoo": "",
+    "note": "region from the name"
+   },
+   {
+    "security": "IE0000000011",
+    "name": "Core EURO STOXX 50",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_europe_1x",
+    "yahoo": "",
+    "note": "region from the name"
+   },
+   {
+    "security": "IE0000000012",
+    "name": "MSCI Japan",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_pacific_1x",
+    "yahoo": "",
+    "note": "region from the name"
+   },
+   {
+    "security": "IE0000000013",
+    "name": "Core S&P 500",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_north_america_1x",
+    "yahoo": "",
+    "note": "region from the name"
+   },
+   {
+    "security": "IE0000000014",
+    "name": "Nasdaq-100 2x Leveraged",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_north_america_2x",
+    "yahoo": "",
+    "note": "region from the name"
+   },
+   {
+    "security": "IE0000000015",
+    "name": "MSCI ACWI",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_world_1x",
+    "yahoo": "",
+    "note": "region from the name"
+   },
+   {
+    "security": "IE0000000016",
+    "name": "LevDAX x2 Daily 2",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_world_1x",
+    "yahoo": "",
+    "note": "unknown fund: MSCI World assumed"
+   },
+   {
+    "security": "IE0000000017",
+    "name": "Clean Energy",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_world_1x",
+    "yahoo": "",
+    "note": "unknown fund: MSCI World assumed"
+   },
+   {
+    "security": "IE00BK5BQT80",
+    "name": "FTSE All-World",
+    "asset_class": "FUND",
+    "tax_type": "equity_fund",
+    "proxy": "msci_world_1x",
+    "yahoo": "VWCE.DE",
+    "note": "known ISIN"
+   },
+   {
+    "security": "JP0000000003",
+    "name": "Some Japan KK",
+    "asset_class": "STOCK",
+    "tax_type": "stock",
+    "proxy": "msci_pacific_1x",
+    "yahoo": "",
+    "note": "single share modelled by msci_pacific_1x: understates its own risk (or proxy=own)"
+   },
+   {
+    "security": "KYG000000004",
+    "name": "Some Cayman Holding",
+    "asset_class": "STOCK",
+    "tax_type": "stock",
+    "proxy": "msci_emerging_1x",
+    "yahoo": "",
+    "note": "single share modelled by msci_emerging_1x: understates its own risk (or proxy=own)"
+   },
+   {
+    "security": "LU0000000007",
+    "name": "Euro Overnight Rate Swap",
+    "asset_class": "FUND",
+    "tax_type": "bond_fund",
+    "proxy": "bund_2y_tr",
+    "yahoo": "",
+    "note": "money market modelled by 2y Bund"
+   },
+   {
+    "security": "LU0000000008",
+    "name": "Euro Government Bond 1-3",
+    "asset_class": "FUND",
+    "tax_type": "bond_fund",
+    "proxy": "bund_10y_tr",
+    "yahoo": "",
+    "note": "bond fund modelled by 10y Bund"
+   },
+   {
+    "security": "SOL",
+    "name": "Solana",
+    "asset_class": "CRYPTO",
+    "tax_type": "crypto",
+    "proxy": "btc_eur",
+    "yahoo": "SOL-EUR",
+    "note": "altcoin modelled by BTC: understates its risk"
+   },
+   {
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "tax_type": "stock",
+    "proxy": "msci_north_america_1x",
+    "yahoo": "",
+    "note": "single share modelled by msci_north_america_1x: understates its own risk (or proxy=own)"
+   },
+   {
+    "security": "XS0000000005",
+    "name": "Some Supranational",
+    "asset_class": "STOCK",
+    "tax_type": "stock",
+    "proxy": "msci_world_1x",
+    "yahoo": "",
+    "note": "single share modelled by msci_world_1x: understates its own risk (or proxy=own)"
+   },
+   {
+    "security": "XX0000000018",
+    "name": "Unknown",
+    "asset_class": "",
+    "tax_type": "other",
+    "proxy": "",
+    "yahoo": "",
+    "note": "unknown: not simulated"
+   }
+  ],
+  "saved": "security,name,asset_class,tax_type,proxy,yahoo,note\nBTC,Bitcoin,CRYPTO,crypto,btc_eur,BTC-EUR,\nDE0000000002,Some German AG,STOCK,stock,msci_europe_1x,,single share modelled by msci_europe_1x: understates its own risk (or proxy=own)\nDE0001102333,Bundesanleihe 2024,BOND,other,bund_2y_tr,,single bond modelled by 2y Bund\nDE000A0S9GB0,Xetra-Gold,FUND,gold_etc,gold_eur,4GLD.DE,known ISIN\nDE000KO00001,Knock-out Call,DERIVATIVE,other,,,DERIVATIVE: not simulated\nETH,\"Ether, renamed\",CRYPTO,crypto,eth_eur,ETH-EUR,\nFR0010755611,Amundi MSCI USA Daily 2x,FUND,equity_fund,msci_north_america_2x,CL2.PA,known ISIN\nIE0000000006,Physical Gold ETC Fund,FUND,gold_etc,gold_eur,,gold: physical ETC assumed; a gold *fund* is 'other'\nIE0000000009,Core MSCI EM IMI,FUND,equity_fund,msci_emerging_1x,,region from the name\nIE0000000010,MSCI China,ETF,equity_fund,msci_emerging_1x,,region from the name\nIE0000000011,Core EURO STOXX 50,FUND,equity_fund,msci_europe_1x,,region from the name\nIE0000000012,MSCI Japan,FUND,equity_fund,msci_pacific_1x,,region from the name\nIE0000000013,Core S&P 500,FUND,equity_fund,msci_north_america_1x,,region from the name\nIE0000000014,Nasdaq-100 2x Leveraged,FUND,equity_fund,msci_north_america_2x,,region from the name\nIE0000000015,MSCI ACWI,FUND,equity_fund,msci_world_1x,,region from the name\nIE0000000016,LevDAX x2 Daily 2,FUND,equity_fund,msci_world_1x,,unknown fund: MSCI World assumed\nIE0000000017,Clean Energy,FUND,equity_fund,msci_world_1x,,unknown fund: MSCI World assumed\nIE00BK5BQT80,FTSE All-World,FUND,equity_fund,msci_world_1x,VWCE.DE,known ISIN\nJP0000000003,Some Japan KK,STOCK,stock,msci_pacific_1x,,single share modelled by msci_pacific_1x: understates its own risk (or proxy=own)\nKYG000000004,Some Cayman Holding,STOCK,stock,msci_emerging_1x,,single share modelled by msci_emerging_1x: understates its own risk (or proxy=own)\nLU0000000007,Euro Overnight Rate Swap,FUND,bond_fund,bund_2y_tr,,money market modelled by 2y Bund\nLU0000000008,Euro Government Bond 1-3,FUND,bond_fund,bund_10y_tr,,bond fund modelled by 10y Bund\nSOL,Solana,CRYPTO,crypto,btc_eur,SOL-EUR,altcoin modelled by BTC: understates its risk\nUS0000000001,Some US Corp,STOCK,stock,msci_north_america_1x,,single share modelled by msci_north_america_1x: understates its own risk (or proxy=own)\nXS0000000005,Some Supranational,STOCK,stock,msci_world_1x,,single share modelled by msci_world_1x: understates its own risk (or proxy=own)\nXX0000000018,Unknown,,other,,,unknown: not simulated\n"
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "name": "splits",
+ "description": "A 10:1 split, then a 1:10 reverse split (negative shares) over two lots; the last trade price follows; a split while not held is ignored",
+ "input": {
+  "transactions": [
+   {
+    "date": "2023-01-10",
+    "kind": "buy",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 10,
+    "price": 300.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": -3001.0
+   },
+   {
+    "date": "2023-03-01",
+    "kind": "split",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 90,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2023-04-03",
+    "kind": "buy",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 20,
+    "price": 31.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -620.0
+   },
+   {
+    "date": "2023-07-03",
+    "kind": "split",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": -108,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2023-07-03",
+    "kind": "split",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 5,
+    "price": 0.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": 0.0
+   },
+   {
+    "date": "2023-08-01",
+    "kind": "buy",
+    "security": "DE0000000002",
+    "name": "Some German AG",
+    "asset_class": "STOCK",
+    "shares": 5,
+    "price": 10.0,
+    "gross": 0.0,
+    "fee": 0.0,
+    "tax": 0.0,
+    "cash": -50.0
+   },
+   {
+    "date": "2024-02-01",
+    "kind": "sell",
+    "security": "US0000000001",
+    "name": "Some US Corp",
+    "asset_class": "STOCK",
+    "shares": 5,
+    "price": 330.0,
+    "gross": 0.0,
+    "fee": 1.0,
+    "tax": 0.0,
+    "cash": 1649.0
+   }
+  ],
+  "assets": [
+   {
+    "name": "DE0000000002",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": false,
+    "stock": true
+   },
+   {
+    "name": "US0000000001",
+    "teilfreistellung_rate": 0.0,
+    "vorab": false,
+    "private_sale": false,
+    "stock": true
+   }
+  ],
+  "prices": {},
+  "basiszins": {
+   "2023": 0.0255,
+   "2024": 0.0229,
+   "2025": 0.0253
+  },
+  "as_of": "2024-12-31",
+  "allowance": 0.0,
+  "personal_tax_rate": 0.44309999999999994
+ },
+ "expected": {
+  "as_of": "2024-12-31",
+  "cash": -2022.0,
+  "lots": [
+   {
+    "security": "DE0000000002",
+    "bought": "2023-08-01",
+    "shares": 5.0,
+    "cost_ps": 10.0,
+    "vorab_ps": 0.0,
+    "price": 10.0,
+    "value": 50.0,
+    "taxable_gain": 0.0,
+    "tax_free_from": null
+   },
+   {
+    "security": "US0000000001",
+    "bought": "2023-01-10",
+    "shares": 5.0,
+    "cost_ps": 300.1,
+    "vorab_ps": 0.0,
+    "price": 330.0,
+    "value": 1650.0,
+    "taxable_gain": 149.4999999999999,
+    "tax_free_from": null
+   },
+   {
+    "security": "US0000000001",
+    "bought": "2023-04-03",
+    "shares": 2.0,
+    "cost_ps": 310.0,
+    "vorab_ps": 0.0,
+    "price": 330.0,
+    "value": 660.0,
+    "taxable_gain": 40.0,
+    "tax_free_from": null
+   }
+  ],
+  "positions": [
+   {
+    "security": "US0000000001",
+    "shares": 7.0,
+    "price": 330.0,
+    "value": 2310.0,
+    "cost": 2120.5,
+    "taxable_gain": 189.4999999999999,
+    "tax_if_sold_now": 49.98062499999997,
+    "weight": 0.9788135593220338
+   },
+   {
+    "security": "DE0000000002",
+    "shares": 5.0,
+    "price": 10.0,
+    "value": 50.0,
+    "cost": 50.0,
+    "taxable_gain": 0.0,
+    "tax_if_sold_now": 0.0,
+    "weight": 0.0211864406779661
+   }
+  ],
+  "tax_check": [
+   {
+    "year": 2023,
+    "broker": 0.0,
+    "ledger": 0.0,
+    "difference": 0.0
+   },
+   {
+    "year": 2024,
+    "broker": 0.0,
+    "ledger": 39.16687499999997,
+    "difference": 39.16687499999997
+   }
+  ],
+  "prices_now": {
+   "US0000000001": 330.0,
+   "DE0000000002": 10.0
+  },
+  "ledger": {
+   "year": 2024,
+   "loss_carry": 0.0,
+   "stock_loss_carry": 0.0,
+   "private_loss_carry": 0.0,
+   "sale_events": [
+    {
+     "date": "2024-02-01",
+     "year": 2024,
+     "asset": "US0000000001",
+     "shares": 5,
+     "price": 330.0,
+     "realized_gain": 148.4999999999999,
+     "tax_free_gain": 0.0,
+     "tax": 39.16687499999997
+    }
+   ],
+   "vorab_events": [],
+   "settlements": [
+    {
+     "date": "2024-02-01",
+     "year": 2024,
+     "kind": "capital_gains",
+     "tax": 39.16687499999997
+    }
+   ],
+   "year_summaries": [
+    {
+     "year": 2023,
+     "trade_count": 0,
+     "net_realized_gain": 0.0,
+     "stock_gain": 0.0,
+     "dividends_taxable": 0.0,
+     "vorabpauschale": 0.0,
+     "interest": 0.0,
+     "loss_carryforward_start": 0.0,
+     "taxable_income": 0.0,
+     "allowance_used": 0.0,
+     "loss_carryforward_end": 0.0,
+     "tax": 0.0,
+     "private_sale_gain": 0.0,
+     "private_sale_tax": 0.0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,14 @@
+[package]
+name = "quantifynance-search"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Rule search of Quantifynance: TPE sampler, strategy families, walk-forward; no I/O."
+
+[dependencies]
+quantifynance-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+quantifynance-import = { path = "../import" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

@@ -1,0 +1,11 @@
+{
+ "name": "securities_error_unknown_tax_type",
+ "description": "A tax_type that is not in TAX_TYPES",
+ "input": {
+  "format": "securities",
+  "text": "security,name,asset_class,tax_type,proxy,yahoo\nBTC,Bitcoin,CRYPTO,coin,btc_eur,\n"
+ },
+ "expected": {
+  "error": "unknown tax_type"
+ }
+}
